@@ -1,0 +1,43 @@
+/* Global styles */
+body {
+  background-color: #049516;
+  font-family: 'Poppins', sans-serif;
+  text-align: center;
+  margin: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh; /* full screen height */
+}
+
+/* Container for logo + text */
+.loading-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem; /* tighter spacing */
+  max-width: 80%; /* keeps content narrower */
+  transform: scale(0.9); /* scales down everything a bit */
+}
+
+/* Text styles */
+.greenTitle {
+  color: #18C731;
+  text-shadow: 0px 2px 6px rgba(0,0,0,0.25);
+  margin: 0; 
+  font-size: 1.5rem; /* smaller title */
+}
+
+.whiteSubtitle {
+  color: #FFFFFF;
+  text-shadow: 0px 1px 4px rgba(0,0,0,0.2);
+  margin: 0;
+  font-size: 0.9rem; /* smaller subtitle */
+}
+
+/* Logo styles */
+.gcLogo {
+  filter: drop-shadow(0px 6px 12px rgba(0,0,0,0.3));
+  max-width: 150px; /* reduced size */
+  height: auto;
+}
