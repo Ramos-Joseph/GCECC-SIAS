@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>GCECC-IAS | Login</title>
+	<link rel="stylesheet" href="loginPage.css">
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link href="https://fonts.googleapis.com/css2?family=Poppins&display=swap" rel="stylesheet">
+</head>
+<body>
+	<main class="page">
+		<section class="login-shell" aria-label="Login page">
+			<p class="page-label">LOGIN</p>
+
+			<div class="hero-bg" aria-hidden="true">
+				<div class="hero-overlay"></div>
+				<div class="hero-glow hero-glow-top"></div>
+				<div class="hero-glow hero-glow-bottom"></div>
+			</div>
+
+			<section class="login-card" aria-labelledby="login-title">
+				<div class="brand-lockup">
+					<img src="../loadingPage/gc_Logo.png" alt="Gordon College logo" class="brand-logo">
+					<h1 id="login-title">GORDON COLLEGE</h1>
+					<p class="subtitle"><b>Employees Consumer Cooperative<br>Inventory and Appointment System</b></p>
+				</div>
+
+				<form class="login-form">
+					<label class="field">
+						<span class="field-icon" aria-hidden="true">👤</span>
+						<input type="text" name="studentNumber" placeholder="Student Number" autocomplete="username">
+					</label>
+
+					<label class="field password-field">
+						<span class="field-icon" aria-hidden="true">🔒</span>
+						<input type="password" name="password" placeholder="Password" autocomplete="current-password">
+						<button type="button" class="icon-button" aria-label="Show password" title="Show password">👁</button>
+					</label>
+
+					<button type="submit" class="login-button">Login</button>
+				</form>
+
+				<a class="signup-link" href="../signupPage/signupPage.html">Sign up</a>
+			</section>
+
+			<p class="version">GCECC-IAS v1.0.0</p>
+		</section>
+	</main>
+</body>
+</html>
