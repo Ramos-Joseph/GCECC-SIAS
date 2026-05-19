@@ -12,7 +12,7 @@ async function verifyPWA() {
     await page.goto('http://localhost:4100/loginPage/loginPage.html', { waitUntil: 'networkidle2', timeout: 30000 });
 
     console.log('⏳ Waiting for Service Worker Registration...');
-    await page.waitForTimeout(3000);
+    await new Promise((resolve) => setTimeout(resolve, 3000));
 
     console.log('🔍 Auditing Cache Storage States...');
     const cachesList = await page.evaluate(async () => {
