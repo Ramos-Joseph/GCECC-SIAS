@@ -48,5 +48,14 @@
 			<p class="version">GCECC-IAS v1.0.0</p>
 		</section>
 	</main>
+	<script>
+		const loginForm = document.querySelector('.login-form');
+		if (loginForm) {
+			loginForm.addEventListener('submit', function (event) {
+				event.preventDefault();
+				window.location.href = '../dashboardPage/dashboardPage.html';
+			});
+		}
+	</script>
 </body>
 </html>
