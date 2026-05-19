@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GCECC-IAS | Time Slot Configuration</title>
+  <link rel="stylesheet" href="../shared/gccasClone.css">
+  <link rel="stylesheet" href="timeConfig.css">
+</head>
+<body data-admin-page="true">
+  <header class="dashboard-header">
+    <nav class="top-nav">
+      <button type="button" class="nav-logo-button"><img class="nav-logo" src="../loadingPage/gc_Logo.png" alt="Gordon College logo"></button>
+      <ul class="nav-menu">
+        <li><a class="nav-item" href="dashboard.html"><svg viewBox="0 0 24 24" class="nav-icon" aria-hidden="true"><path d="M3 10.4L12 3l9 7.4V21a1 1 0 0 1-1 1h-5v-7h-6v7H4a1 1 0 0 1-1-1V10.4z" fill="currentColor"></path></svg><span class="nav-label">Dashboard</span></a></li>
+        <li><a class="nav-item" href="inventory.html"><svg viewBox="0 0 24 24" class="nav-icon" aria-hidden="true"><path d="M4 5h16v4H4zM4 11h16v8H4z" fill="currentColor"></path></svg><span class="nav-label">Inventory</span></a></li>
+        <li><a class="nav-item is-active" href="timeConfig.html"><svg viewBox="0 0 24 24" class="nav-icon" aria-hidden="true"><path d="M12 1a11 11 0 1 1 0 22 11 11 0 0 1 0-22zm1 6h-2v6l5 3 .9-1.6-3.9-2.3V7z" fill="currentColor"></path></svg><span class="nav-label">Time Slot</span></a></li>
+        <li><a class="nav-item" href="appointments.html"><svg viewBox="0 0 24 24" class="nav-icon" aria-hidden="true"><path d="M7 2h2v2h6V2h2v2h2a2 2 0 0 1 2 2v13a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3V6a2 2 0 0 1 2-2h2V2zm11 8H6v9h12v-9zm-8 2h4v2h-4v-2zm0 3h6v2h-6v-2z" fill="currentColor"></path></svg><span class="nav-label">Appointments</span></a></li>
+        <li><a class="nav-item" data-logout href="#"><svg viewBox="0 0 24 24" class="nav-icon" aria-hidden="true"><path d="M10 3h8a2 2 0 0 1 2 2v5h-2V5h-8v14h8v-5h2v5a2 2 0 0 1-2 2h-8a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zm-5 8h9.2l-2.6-2.6L13 7l5 5-5 5-1.4-1.4 2.6-2.6H5v-2z" fill="currentColor"></path></svg><span class="nav-label">Logout</span></a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="dashboard-content time-config-page">
+    <header class="gccas-page-header">
+      <h1 class="gccas-page-header__title">TIME SLOT CONFIGURATION</h1>
+      <p class="gccas-page-header__subtitle">Set your open hours and break times for bookings.</p>
+    </header>
+
+    <section class="time-config-card time-config-shell-card">
+      <div class="time-config-tabs" role="tablist" aria-label="Time slot mode">
+        <button id="tab-default" class="time-config-tab is-active" role="tab" aria-selected="true" data-tab="default" type="button">Default Time Slot</button>
+        <button id="tab-override" class="time-config-tab" role="tab" aria-selected="false" data-tab="override" type="button">Override Slot by Date</button>
+      </div>
+
+      <section id="panel-default" class="time-config-panel" role="tabpanel" aria-labelledby="tab-default">
+        <h2 class="time-config-section-title">Default Time Slot</h2>
+        <div class="time-config-note">
+          <p><strong>Working hours:</strong> <span id="label-work-hours">--</span></p>
+          <p><strong>Break hours:</strong> <span id="label-break-hours">--</span></p>
+        </div>
+
+        <div class="time-config-grid two">
+          <label class="time-config-label">From<input id="cfg-work-start" type="time" step="60" class="time-config-select"></label>
+          <label class="time-config-label">To<input id="cfg-work-end" type="time" step="60" class="time-config-select"></label>
+        </div>
+        <div class="time-config-grid two">
+          <label class="time-config-label">Break From<input id="cfg-break-start" type="time" step="60" class="time-config-select"></label>
+          <label class="time-config-label">Break To<input id="cfg-break-end" type="time" step="60" class="time-config-select"></label>
+        </div>
+        <div class="time-config-grid">
+          <label class="time-config-label">Slot length (minutes)<input id="cfg-slot-minutes" type="number" min="1" step="1" class="time-config-select"></label>
+        </div>
+
+        <div class="time-config-section-title" style="margin-top: 2rem; margin-bottom: 1rem;">Booking Enabled by Day</div>
+        <div class="time-config-weekday-toggles" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 1rem;">
+          <label class="time-config-toggle-label"><input id="mondayEnabled" type="checkbox" class="time-config-toggle-input"><span>Monday</span></label>
+          <label class="time-config-toggle-label"><input id="tuesdayEnabled" type="checkbox" class="time-config-toggle-input"><span>Tuesday</span></label>
+          <label class="time-config-toggle-label"><input id="wednesdayEnabled" type="checkbox" class="time-config-toggle-input"><span>Wednesday</span></label>
+          <label class="time-config-toggle-label"><input id="thursdayEnabled" type="checkbox" class="time-config-toggle-input"><span>Thursday</span></label>
+          <label class="time-config-toggle-label"><input id="fridayEnabled" type="checkbox" class="time-config-toggle-input"><span>Friday</span></label>
+          <label class="time-config-toggle-label"><input id="saturdayEnabled" type="checkbox" class="time-config-toggle-input"><span>Saturday</span></label>
+          <label class="time-config-toggle-label"><input id="sundayEnabled" type="checkbox" class="time-config-toggle-input"><span>Sunday</span></label>
+        </div>
+
+        <div class="time-config-actions time-config-actions--center">
+          <button id="save-default-btn" class="time-config-btn time-config-btn--default" type="button">Save Default</button>
+        </div>
+      </section>
+
+      <section id="panel-override" class="time-config-panel is-hidden" role="tabpanel" aria-labelledby="tab-override">
+        <h2 class="time-config-section-title">Override Slot by Date</h2>
+        <div class="time-config-calendar-head">
+          <button id="month-prev" class="time-config-month-btn" type="button" aria-label="Previous month">&#8249;</button>
+          <h3 id="calendar-month-label" class="time-config-month-label">---</h3>
+          <button id="month-next" class="time-config-month-btn" type="button" aria-label="Next month">&#8250;</button>
+        </div>
+        <div id="override-calendar" class="time-config-calendar"></div>
+
+        <h3 class="time-config-pick-title">Select a date</h3>
+        <p id="selected-date-label" class="time-config-selected-date">No date selected.</p>
+        <div class="time-config-grid two">
+          <label class="time-config-label">From<input id="ovr-start" type="time" step="60" class="time-config-select"></label>
+          <label class="time-config-label">To<input id="ovr-end" type="time" step="60" class="time-config-select"></label>
+        </div>
+        <div class="time-config-grid two">
+          <label class="time-config-label">Break From<input id="ovr-break-start" type="time" step="60" class="time-config-select"></label>
+          <label class="time-config-label">Break To<input id="ovr-break-end" type="time" step="60" class="time-config-select"></label>
+        </div>
+        <div class="time-config-actions">
+          <button id="confirm-override-btn" class="time-config-btn time-config-btn--confirm" type="button">Confirm Changes</button>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <p class="version">GCECC-IAS v1.0.0</p>
+  <script src="../shared/store.js"></script>
+  <script src="../shared/api.js"></script>
+  <script src="../shared/global_logic.js"></script>
+  <script src="timeConfig.js"></script>
+</body>
+</html>

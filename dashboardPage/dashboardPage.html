@@ -1,138 +1,108 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-	<meta charset="UTF-8">
-	<meta name="viewport" content="width=device-width, initial-scale=1.0">
-	<title>GCECC-IAS | Dashboard</title>
-	<link rel="stylesheet" href="dashboardPage.css">
-	<link rel="preconnect" href="https://fonts.googleapis.com">
-	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-	<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GCECC-IAS | Dashboard</title>
+  <link rel="stylesheet" href="../shared/gccasClone.css?v=FINAL_FIX">
+  <link rel="stylesheet" href="dashboardPage.css?v=FINAL_FIX">
+  <link rel="stylesheet" href="../shared/global_style.css?v=FINAL_FIX">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
 </head>
 <body>
-	<main class="dashboard-page" aria-label="Dashboard page">
-		<header class="dashboard-header">
-			<nav class="top-nav" aria-label="Main navigation">
-				<button type="button" class="nav-logo-button" aria-label="Expand navigation">
-					<img src="../loadingPage/gc_Logo.png" alt="Gordon College logo" class="nav-logo">
-				</button>
+  <header class="dashboard-header">
+    <nav class="top-nav" aria-label="Main navigation">
+      <button type="button" class="nav-logo-button" aria-label="Toggle navigation" aria-expanded="true">
+        <img src="../loadingPage/gc_Logo.png" alt="Gordon College logo" class="nav-logo">
+      </button>
 
-				<ul class="nav-menu" role="list">
-					<li>
-						<button type="button" class="nav-item is-active" data-nav="dashboard" aria-current="page">
-							<svg viewBox="0 0 24 24" aria-hidden="true" class="nav-icon" focusable="false">
-								<path d="M3 10.4L12 3l9 7.4V21a1 1 0 0 1-1 1h-5v-7h-6v7H4a1 1 0 0 1-1-1V10.4z" fill="currentColor"></path>
-							</svg>
-							<span class="nav-label">Dashboard</span>
-						</button>
-					</li>
-					<li>
-						<button type="button" class="nav-item" data-nav="order">
-							<svg viewBox="0 0 24 24" aria-hidden="true" class="nav-icon" focusable="false">
-								<path d="M5 7h14l-1.2 11.2a2 2 0 0 1-2 1.8H8.2a2 2 0 0 1-2-1.8L5 7zm3-3h8l1 2H7l1-2z" fill="currentColor"></path>
-							</svg>
-							<span class="nav-label">Order</span>
-						</button>
-					</li>
-					<li>
-						<button type="button" class="nav-item" data-nav="appointments">
-							<svg viewBox="0 0 24 24" aria-hidden="true" class="nav-icon" focusable="false">
-								<path d="M7 2h2v2h6V2h2v2h2a2 2 0 0 1 2 2v13a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3V6a2 2 0 0 1 2-2h2V2zm12 8H5v9a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-9z" fill="currentColor"></path>
-							</svg>
-							<span class="nav-label">Appointments</span>
-						</button>
-					</li>
-					<li>
-						<button type="button" class="nav-item" data-nav="logout">
-							<svg viewBox="0 0 24 24" aria-hidden="true" class="nav-icon" focusable="false">
-								<path d="M10 3h8a2 2 0 0 1 2 2v5h-2V5h-8v14h8v-5h2v5a2 2 0 0 1-2 2h-8a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zm-5 8h9.2l-2.6-2.6L13 7l5 5-5 5-1.4-1.4 2.6-2.6H5v-2z" fill="currentColor"></path>
-							</svg>
-							<span class="nav-label">Logout</span>
-						</button>
-					</li>
-				</ul>
+      <ul class="nav-menu" role="list">
+        <li>
+          <button type="button" class="nav-item is-active" data-nav="dashboard" data-link="dashboardPage.html" aria-current="page">
+            <svg viewBox="0 0 24 24" aria-hidden="true" class="nav-icon" focusable="false">
+              <path d="M3 10.4L12 3l9 7.4V21a1 1 0 0 1-1 1h-5v-7h-6v7H4a1 1 0 0 1-1-1V10.4z" fill="currentColor"></path>
+            </svg>
+            <span class="nav-label">Dashboard</span>
+          </button>
+        </li>
+        <li>
+          <button type="button" class="nav-item" data-nav="order" data-link="../studentPortal/placeOrder.html">
+            <svg viewBox="0 0 24 24" aria-hidden="true" class="nav-icon" focusable="false">
+              <path d="M7 4V3a1 1 0 0 1 2 0v1h6V3a1 1 0 0 1 2 0v1h4a1 1 0 0 1 1 1v2H2V5a1 1 0 0 1 1-1h4zm-1 4h14l-1 10a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2l-1-10zm6 3a1 1 0 1 0-2 0v4a1 1 0 1 0 2 0V9zm4 0a1 1 0 1 0-2 0v4a1 1 0 1 0 2 0V9z" fill="currentColor"></path>
+            </svg>
+            <span class="nav-label">Order</span>
+          </button>
+        </li>
+        <li>
+          <button type="button" class="nav-item" data-nav="appointments" data-link="../studentPortal/myAppointments.html">
+            <svg viewBox="0 0 24 24" aria-hidden="true" class="nav-icon" focusable="false">
+              <path d="M7 2h2v2h6V2h2v2h2a2 2 0 0 1 2 2v13a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3V6a2 2 0 0 1 2-2h2V2zm11 8H6v9h12v-9zm-8 2h4v2h-4v-2zm0 3h6v2h-6v-2z" fill="currentColor"></path>
+            </svg>
+            <span class="nav-label">Appointments</span>
+          </button>
+        </li>
+        <li>
+          <button type="button" class="nav-item" data-nav="logout" data-action="logout">
+            <svg viewBox="0 0 24 24" aria-hidden="true" class="nav-icon" focusable="false">
+              <path d="M10 3h8a2 2 0 0 1 2 2v5h-2V5h-8v14h8v-5h2v5a2 2 0 0 1-2 2h-8a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zm-5 8h9.2l-2.6-2.6L13 7l5 5-5 5-1.4-1.4 2.6-2.6H5v-2z" fill="currentColor"></path>
+            </svg>
+            <span class="nav-label">Logout</span>
+          </button>
+        </li>
+      </ul>
+    </nav>
+  </header>
 
-				<button type="button" class="collapse-toggle" aria-label="Collapse navigation">|</button>
-			</nav>
-		</header>
-		<section class="dashboard-content" aria-labelledby="dashboard-title">
-			<h1 id="dashboard-title">DASHBOARD</h1>
-			<article class="student-card" aria-label="Student information">
-				<div class="student-avatar" aria-hidden="true">R</div>
-				<div class="student-meta">
-					<p class="student-name">RAMOS, Joseph Daniel B.</p>
-					<p class="student-role">Student</p>
-					<p class="student-number">202311330</p>
-				</div>
-			</article>
+  <main class="dashboard-page" aria-label="Dashboard page">
+    <section class="dashboard-content dash-shell" aria-labelledby="dash-shell-title">
+      <header class="gccas-page-header dash-shell-header">
+        <h1 id="dash-shell-title" class="gccas-page-header__title">Dashboard</h1>
+        <p class="gccas-page-header__subtitle">Employees Consumer Cooperative Order and Appointment System</p>
+      </header>
 
-			<article class="appointment-note" aria-label="Upcoming appointment reminder">
-				<span class="note-icon" aria-hidden="true">!</span>
-				<p>
-					Your upcoming appointment is on <strong>Wednesday, April 22, 2026 at 8:30 AM.</strong>
-					Please arrive 10 minutes early.
-				</p>
-			</article>
+      <article class="student-card" aria-label="User information">
+        <div class="student-avatar" id="student-avatar" aria-hidden="true">?</div>
+        <div class="student-meta">
+          <p class="student-name" id="student-name">—</p>
+          <p class="student-role" id="student-role">Student</p>
+          <p class="student-number" id="student-number">—</p>
+        </div>
+      </article>
 
-			<section class="appointment-card" aria-labelledby="upcoming-title">
-				<header class="card-header">
-					<h2 id="upcoming-title">Upcoming Appointment</h2>
-					<span class="next-arrow" aria-hidden="true">&gt;</span>
-				</header>
+      <div id="dash-upcoming-root" aria-live="polite"></div>
 
-				<div class="appointment-body">
-					<div class="date-icon" aria-hidden="true"></div>
-					<div class="appointment-details">
-						<p class="appointment-date">Wednesday, April 22, 2026</p>
-						<p class="appointment-time">9:00am - 9:30am</p>
-						<p class="appointment-item"><strong>Type A</strong> Uniform (Male), Medium, 1 Set</p>
-					</div>
-				</div>
+      <button type="button" class="book-appointment" id="book-appointment">+ Order</button>
 
-				<div class="appointment-actions">
-					<button type="button" class="btn-view">View Details</button>
-					<button type="button" class="btn-cancel">Cancel</button>
-				</div>
-			</section>
+      <section class="notifications-card" aria-labelledby="notifications-title">
+        <header class="card-header notifications-header">
+          <h2 id="notifications-title">Notifications</h2>
+          <button type="button" class="notifications-clear-btn" id="dash-clear-notifications">Clear Notifications</button>
+        </header>
+        <ul class="notifications-list" id="dash-notifications"></ul>
+      </section>
+    </section>
 
-			<section class="notifications-card" aria-labelledby="notifications-title">
-				<header class="card-header notifications-header">
-					<h2 id="notifications-title">Notifications</h2>
-					<span class="notif-dot" aria-hidden="true"></span>
-				</header>
-				<ul class="notifications-list">
-					<li>Notification content</li>
-					<li>Notification content</li>
-				</ul>
-			</section>
-		</section>
-		<p class="version">GCECC-IAS v1.0.0</p>
-	</main>
-	<script>
-		const topNav = document.querySelector('.top-nav');
-		const navItems = document.querySelectorAll('.nav-item');
-		const collapseToggle = document.querySelector('.collapse-toggle');
-		const navLogoButton = document.querySelector('.nav-logo-button');
+    <div id="dash-toast" class="gccas-toast" role="status" aria-live="polite" hidden>
+      <span class="gccas-toast__icon" aria-hidden="true">✓</span>
+      <span class="gccas-toast__text">Changes saved</span>
+    </div>
+  </main>
 
-		navItems.forEach((item) => {
-			item.addEventListener('click', function () {
-				navItems.forEach((btn) => {
-					btn.classList.remove('is-active');
-					btn.removeAttribute('aria-current');
-				});
+  <!-- Global confirmation modal overlay + dialog -->
+  <div class="modal-overlay" id="globalModalOverlay" aria-hidden="true"></div>
+  <div class="confirmation-modal" id="globalConfirmationModal" aria-hidden="true">
+    <h2 class="confirmation-modal__title">Confirm</h2>
+    <p class="confirmation-modal__message">Are you sure?</p>
+    <div class="confirmation-modal__actions">
+      <button type="button" class="btn-cancel">Cancel</button>
+      <button type="button" class="btn-confirm">Confirm</button>
+    </div>
+  </div>
 
-				this.classList.add('is-active');
-				this.setAttribute('aria-current', 'page');
-			});
-		});
-
-		collapseToggle.addEventListener('click', function () {
-			topNav.classList.add('is-collapsed');
-		});
-
-		navLogoButton.addEventListener('click', function () {
-			topNav.classList.toggle('is-collapsed');
-		});
-	</script>
+  <script src="../shared/api.js"></script>
+  <script src="../shared/global_logic.js"></script>
+  <script src="dashboardPage.js?v=20260428"></script>
 </body>
 </html>

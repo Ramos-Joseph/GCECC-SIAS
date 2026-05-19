@@ -1,0 +1,719 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GCECC-IAS | Admin Appointments</title>
+  <link rel="stylesheet" href="../shared/gccasClone.css">
+  <link rel="stylesheet" href="../dashboardPage/dashboardPage.css">
+  <link rel="stylesheet" href="appointmentsFullView.css">
+  <!-- Light card design for appointments -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    .appointments-page { display: grid; gap: 18px; }
+    .appointments-controls-card { padding: 12px 16px; }
+    .appointments-controls { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+    .confirm-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 120;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background: rgba(0,0,0,0.35);
+      backdrop-filter: blur(2px);
+    }
+
+    .confirm-modal[hidden] { display: none !important; }
+    .confirm-modal__backdrop { position: absolute; inset: 0; cursor: pointer; }
+    .confirm-modal__panel {
+      position: relative;
+      width: min(100%, 500px);
+      max-width: 500px;
+      background: #fff;
+      border-radius: 16px;
+      border: 1px solid #dfe8df;
+      box-shadow: 0 18px 44px rgba(0,0,0,0.2);
+      padding: 24px;
+      color: #111;
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+    .confirm-modal__title {
+      margin: 0;
+      color: #1f3b21;
+      font-size: 1.4rem;
+      font-weight: 700;
+    }
+    .confirm-modal__subtitle {
+      margin: 8px 0 0;
+      color: #5a6e5b;
+      font-size: 0.95rem;
+      line-height: 1.5;
+    }
+    .confirm-modal__actions {
+      display: flex;
+      gap: 12px;
+      margin-top: 18px;
+    }
+    .confirm-modal__actions .btn {
+      flex: 1;
+      border: 0;
+      border-radius: 6px;
+      padding: 10px 24px;
+      font: inherit;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .confirm-modal__actions .btn:active { transform: translateY(1px); }
+    .confirm-modal__actions .btn-secondary { background: #f0f3f0; color: #274728; border: 1px solid #dfe8df; }
+    .confirm-modal__actions .btn-primary { background: var(--primary-green, #049516); color: #fff; box-shadow: 0 10px 20px rgba(4,149,22,0.22); }
+
+    @media (max-width: 720px) {
+      .appointment-card__field { flex-direction: column; }
+      .appointment-card__value, .appointment-card__specs { text-align: left; }
+      .appointment-card__label { min-width: 0; flex: 0 0 auto; }
+      .appointment-card__actions { flex-direction: column; }
+      .confirm-modal__actions { flex-direction: column; }
+      .appointments-controls { flex-direction: column; align-items: stretch; }
+    }
+  </style>
+</head>
+<body data-admin-page="true">
+  <header class="dashboard-header">
+    <nav class="top-nav">
+      <button type="button" class="nav-logo-button"><img class="nav-logo" src="../loadingPage/gc_Logo.png" alt="Gordon College logo"></button>
+      <ul class="nav-menu">
+        <li><a class="nav-item" href="dashboard.html"><svg viewBox="0 0 24 24" class="nav-icon" aria-hidden="true"><path d="M3 10.4L12 3l9 7.4V21a1 1 0 0 1-1 1h-5v-7h-6v7H4a1 1 0 0 1-1-1V10.4z" fill="currentColor"></path></svg><span class="nav-label">Dashboard</span></a></li>
+        <li><a class="nav-item" href="inventory.html"><svg viewBox="0 0 24 24" class="nav-icon" aria-hidden="true"><path d="M4 5h16v4H4zM4 11h16v8H4z" fill="currentColor"></path></svg><span class="nav-label">Inventory</span></a></li>
+        <li><a class="nav-item" href="timeConfig.html"><svg viewBox="0 0 24 24" class="nav-icon" aria-hidden="true"><path d="M12 1a11 11 0 1 1 0 22 11 11 0 0 1 0-22zm1 6h-2v6l5 3 .9-1.6-3.9-2.3V7z" fill="currentColor"></path></svg><span class="nav-label">Time Slot</span></a></li>
+        <li><a class="nav-item is-active" href="appointments.html"><svg viewBox="0 0 24 24" class="nav-icon" aria-hidden="true"><path d="M7 2h2v2h6V2h2v2h2a2 2 0 0 1 2 2v13a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3V6a2 2 0 0 1 2-2h2V2zm11 8H6v9h12v-9zm-8 2h4v2h-4v-2zm0 3h6v2h-6v-2z" fill="currentColor"></path></svg><span class="nav-label">Appointments</span></a></li>
+        <li><a class="nav-item" data-logout href="#"><svg viewBox="0 0 24 24" class="nav-icon" aria-hidden="true"><path d="M10 3h8a2 2 0 0 1 2 2v5h-2V5h-8v14h8v-5h2v5a2 2 0 0 1-2 2h-8a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zm-5 8h9.2l-2.6-2.6L13 7l5 5-5 5-1.4-1.4 2.6-2.6H5v-2z" fill="currentColor"></path></svg><span class="nav-label">Logout</span></a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="dashboard-content appointments-page" data-status-root>
+    <header class="gccas-page-header">
+      <h1 class="gccas-page-header__title">Admin Appointments</h1>
+      <p class="gccas-page-header__subtitle">Review all bookings, update statuses, and keep inventory in sync.</p>
+    </header>
+
+    <section class="appointment-card appointments-controls-card">
+      <div class="appointments-controls">
+        <div class="filter-toggle-container" role="tablist" aria-label="Appointment filters">
+          <button class="filter-pill is-active" type="button" role="tab" aria-selected="true" data-filter="All">All</button>
+          <button class="filter-pill" type="button" role="tab" aria-selected="false" data-filter="Pending">Pending</button>
+          <button class="filter-pill" type="button" role="tab" aria-selected="false" data-filter="Complete">Completed</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="appointments-list" class="appointments-list"></section>
+  </main>
+
+  <p class="version appointments-version">GCECC-IAS v1.0.0</p>
+
+  <div id="confirmModal" class="confirm-modal" hidden>
+    <div class="confirm-modal__backdrop" data-close-confirm-modal></div>
+    <div class="confirm-modal__panel" role="dialog" aria-modal="true" aria-labelledby="confirmModalTitle">
+      <h2 class="confirm-modal__title" id="confirmModalTitle">Confirm Action</h2>
+      <p class="confirm-modal__subtitle" id="confirmModalMessage">Are you sure?</p>
+      <div class="confirm-modal__actions">
+        <button type="button" class="btn btn-secondary" id="confirmNoBtn">No</button>
+        <button type="button" class="btn btn-primary" id="confirmYesBtn">Yes</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="../shared/api.js"></script>
+  <script src="../shared/global_logic.js"></script>
+  <script>
+  (function(){
+    if(!window.GCECCApi.getToken()){
+      window.location.replace('../loginPage/loginPage.html');
+      return;
+    }
+
+    var listEl = document.getElementById('appointments-list');
+    var tabButtons = Array.prototype.slice.call(document.querySelectorAll('[data-filter]'));
+    var rootEl = document.querySelector('[data-status-root]');
+    var confirmModal = document.getElementById('confirmModal');
+    var confirmModalTitle = document.getElementById('confirmModalTitle');
+    var confirmModalMessage = document.getElementById('confirmModalMessage');
+    var confirmNoBtn = document.getElementById('confirmNoBtn');
+    var confirmYesBtn = document.getElementById('confirmYesBtn');
+
+    var all = [];
+    var view = 'All';
+    var pendingConfirm = null;
+    var activeMenu = null;
+
+    function escapeHtml(value){
+      return String(value == null ? '' : value)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function normalizeStatus(status){
+      var value = String(status || 'Pending').trim().toLowerCase();
+      if(value === 'pending' || value === 'approved' || value === 'confirmed') return 'Pending';
+      if(value === 'complete' || value === 'completed') return 'Complete';
+      if(value === 'not complete' || value === 'notcomplete' || value === 'not-complete' || value === 'cancelled' || value === 'canceled' || value === 'declined') return 'Not Complete';
+      return 'Pending';
+    }
+
+    function displayStatus(status){
+      var normalized = normalizeStatus(status);
+      if(normalized === 'Complete') return 'Complete';
+      if(normalized === 'Not Complete') return 'Cancelled';
+      return 'Pending';
+    }
+
+    function statusClass(status){
+      var normalized = normalizeStatus(status);
+      if(normalized === 'Complete') return 'is-complete';
+      if(normalized === 'Not Complete') return 'is-cancelled';
+      return 'is-pending';
+    }
+
+    function statusToneClass(status){
+      var normalized = normalizeStatus(status);
+      if(normalized === 'Complete') return 'tone-success';
+      if(normalized === 'Not Complete') return 'tone-danger';
+      return 'tone-warning';
+    }
+
+    function parseLocalDate(value){
+      if(!value) return null;
+      var d = new Date(String(value) + 'T00:00:00');
+      return isNaN(d.getTime()) ? null : d;
+    }
+
+    function parseClockTime(value){
+      var input = String(value || '').trim();
+      if(!input) return null;
+
+      var hhmm = input.match(/^(\d{1,2}):(\d{2})$/);
+      if(hhmm){
+        var hours24 = Number(hhmm[1]);
+        var minutes24 = Number(hhmm[2]);
+        if(isNaN(hours24) || isNaN(minutes24)) return null;
+        // Cap at 11:59 PM (1439 minutes) to avoid date-rollover bugs
+        var totalMinutes = hours24 * 60 + minutes24;
+        return { minutes: Math.min(totalMinutes, 1439) };
+      }
+
+      var ampm = input.match(/^(\d{1,2}):(\d{2})\s*(am|pm)$/i);
+      if(ampm){
+        var hours12 = Number(ampm[1]);
+        var minutes12 = Number(ampm[2]);
+        var meridiem = String(ampm[3]).toLowerCase();
+        if(isNaN(hours12) || isNaN(minutes12)) return null;
+        var normalizedHours = hours12 % 12;
+        if(meridiem === 'pm') normalizedHours += 12;
+        var totalMinutes = normalizedHours * 60 + minutes12;
+        // Treat 12:00 AM as 11:59 PM of the same day to prevent date-rollover bugs
+        if(normalizedHours === 0 && minutes12 === 0) {
+          return { minutes: 1439 }; // 11:59 PM = 1439 minutes
+        }
+        // Cap at 11:59 PM (1439 minutes)
+        return { minutes: Math.min(totalMinutes, 1439) };
+      }
+
+      return null;
+    }
+
+    function getStartTime(timeRange){
+      var value = String(timeRange || '').trim();
+      if(!value) return Number.POSITIVE_INFINITY;
+      var startPart = value.split(/\s*-\s*/)[0] || value;
+      var parsed = parseClockTime(startPart);
+      if(!parsed) return Number.POSITIVE_INFINITY;
+      return parsed.minutes / 60;
+    }
+
+    function getSortValue(dateStr, timeStr) {
+      // Combine date and time into a single sortable value
+      var dateStr_safe = String(dateStr || '').trim();
+      var timeStr_safe = String(timeStr || '').trim();
+      
+      // Parse date (YYYY-MM-DD format)
+      var dateNum = 0;
+      var dateParts = dateStr_safe.match(/^(\d{4})-(\d{2})-(\d{2})$/);
+      if (dateParts) {
+        var year = Number(dateParts[1]);
+        var month = Number(dateParts[2]);
+        var day = Number(dateParts[3]);
+        // Create a sortable date value: year*10000 + month*100 + day
+        dateNum = (year * 10000) + (month * 100) + day;
+      }
+      
+      // Parse time (start time in minutes)
+      var timeNum = getStartTime(timeStr_safe);
+      if (timeNum === Number.POSITIVE_INFINITY) timeNum = 1440; // 24:00 for missing times
+      
+      // Combine: use date as primary sort key (higher precision)
+      // Result: dateNum * 1000 + timeNum ensures date takes precedence
+      return dateNum * 1000 + timeNum;
+    }
+
+    function compareAppointments(a, b){
+      var aDate = String(a && a.date || '');
+      var aTime = String(a && a.timeRange || '');
+      var bDate = String(b && b.date || '');
+      var bTime = String(b && b.timeRange || '');
+      
+      var aSortValue = getSortValue(aDate, aTime);
+      var bSortValue = getSortValue(bDate, bTime);
+      
+      var sortDelta = aSortValue - bSortValue;
+      console.log('[Sort] (' + aDate + ' ' + aTime + ') vs (' + bDate + ' ' + bTime + ') => ' + sortDelta);
+      
+      if(sortDelta) return sortDelta;
+      
+      // Tie-breaker 1: Order ID
+      var orderDelta = String(a && (a.orderId || a._id || '')).localeCompare(String(b && (b.orderId || b._id || '')));
+      if(orderDelta) return orderDelta;
+      
+      // Tie-breaker 2: Student name
+      return String(a && a.studentName || '').localeCompare(String(b && b.studentName || ''));
+    }
+
+    function formatDate(value){
+      var d = parseLocalDate(value);
+      return d ? d.toLocaleDateString('en-US', { weekday:'long', month:'long', day:'numeric', year:'numeric' }) : '-';
+    }
+
+    function collectSpecLevels(selectedSpecs){
+      if(!selectedSpecs || typeof selectedSpecs !== 'object') return 'No specifications';
+      var parts = [];
+      Object.keys(selectedSpecs).forEach(function(key){
+        var value = selectedSpecs[key];
+        if(value) parts.push(String(value));
+      });
+      return parts.length ? parts.join(' - ') : 'No specifications';
+    }
+
+    function renderItems(appt){
+      if(Array.isArray(appt.items) && appt.items.length){
+        return appt.items.map(function(item){
+          var label = item.itemName || '-';
+          var spec = collectSpecLevels(item.selectedSpecs || {});
+          var qty = Number(item.quantity || 0);
+          return '<div class="appointment-card__spec-item">' + escapeHtml(label + ' - ' + spec + ' (Qty: ' + qty + ')') + '</div>';
+        }).join('');
+      }
+      return '<div class="appointment-card__spec-item">' + escapeHtml(appt.itemSummary || 'No item summary') + '</div>';
+    }
+
+    function formatTimeDisplay(timeStr){
+      var value = String(timeStr || '').trim();
+      if(!value) return '-';
+      return value.replace(/12:00\s*AM/gi, '11:59 PM');
+    }
+
+    function renderStatusToggle(appt){
+      var currentStatus = normalizeStatus(appt.status);
+      var nextStatus = currentStatus === 'Complete' ? 'Pending' : 'Complete';
+      var nextClass = nextStatus === 'Complete' ? 'btn-complete' : 'btn-pending';
+      var toggleLabel = nextStatus === 'Complete' ? 'Complete' : 'Set Pending';
+      var message = nextStatus === 'Complete' ? 'Mark this appointment as Complete?' : 'Mark this appointment as Pending?';
+      return '<div class="appt-card-actions" style="display: flex !important; gap: 10px; width: 100%;">' +
+        '<button type="button" class="admin-action-btn appt-status-toggle ' + nextClass + '" style="flex: 1;" data-action="status" data-admin-status-action data-id="' + escapeHtml(appt._id) + '" data-status="' + escapeHtml(nextStatus) + '" data-message="' + escapeHtml(message) + '" title="' + escapeHtml(toggleLabel) + '">' +
+          escapeHtml(toggleLabel) +
+        '</button>' +
+        '<button type="button" class="admin-action-btn btn-cancel" style="flex: 1;" data-action="delete" data-admin-delete-action data-id="' + escapeHtml(appt._id) + '" data-message="Are you sure? This will delete the appointment and return the ordered items to stock." title="Cancel Order">Cancel Order</button>' +
+      '</div>';
+    }
+
+    function card(appt){
+      var status = displayStatus(appt.status);
+      return '<article class="appointment-card" data-id="'+escapeHtml(appt._id)+'">' +
+        '<header class="appointment-card__header">' +
+          '<div>' +
+            '<h3 class="appointment-card__title">' + escapeHtml(appt.studentName || 'Appointment') + '</h3>' +
+            '<p class="appointment-card__subline">Order ID: ' + escapeHtml(appt.orderId || appt._id || '-') + '</p>' +
+          '</div>' +
+          '<span class="appointment-card__status '+statusToneClass(appt.status)+'">' + escapeHtml(status) + '</span>' +
+        '</header>' +
+        '<div class="appointment-card__body">' +
+          '<div class="appointment-card__field"><span class="appointment-card__label">Date</span><span class="appointment-card__value">' + escapeHtml(formatDate(appt.date)) + '</span></div>' +
+          '<div class="appointment-card__field"><span class="appointment-card__label">Time Slot</span><span class="appointment-card__value">' + escapeHtml(formatTimeDisplay(appt.timeRange)) + '</span></div>' +
+          '<div class="appointment-card__field"><span class="appointment-card__label">Items</span><div class="appointment-card__value appointment-card__specs">' + renderItems(appt) + '</div></div>' +
+        '</div>' +
+        '<div class="admin-controls">' +
+          renderStatusToggle(appt) +
+        '</div>' +
+      '</article>';
+    }
+
+    function filteredItems(){
+      var items = all.slice();
+      if(view === 'Pending'){
+        items = items.filter(function(appt){ return normalizeStatus(appt.status) === 'Pending'; });
+      } else if(view === 'Complete'){
+        items = items.filter(function(appt){ return normalizeStatus(appt.status) === 'Complete'; });
+      }
+      return items.sort(compareAppointments);
+    }
+
+    function closeMenu(){
+      if(activeMenu){
+        activeMenu.classList.remove('is-open');
+        activeMenu = null;
+      }
+    }
+
+    function openConfirm(message, onYes, title){
+      confirmModalTitle.textContent = title || 'Confirm Action';
+      confirmModalMessage.textContent = message || 'Are you sure?';
+      pendingConfirm = onYes;
+      confirmModal.hidden = false;
+    }
+
+    function closeConfirm(){
+      confirmModal.hidden = true;
+      pendingConfirm = null;
+    }
+
+    async function updateStatus(apptId, status, cardEl){
+      try{
+        // Call backend status endpoint
+        var updated = await window.GCECCApi.request('/appointments/' + apptId + '/status', {
+          method: 'PATCH',
+          body: JSON.stringify({ status: status })
+        });
+
+        // Update in-memory list
+        for(var i=0;i<all.length;i++){
+          if(String(all[i]._id) === String(apptId)){
+            all[i] = updated;
+            break;
+          }
+        }
+
+        // Update DOM card immediately
+        var card = cardEl || document.querySelector('.appointment-card[data-id="' + apptId + '"]');
+        if(card){
+          // Update status badge
+          var statusSpan = card.querySelector('.appointment-card__status');
+          if(statusSpan){
+            statusSpan.textContent = displayStatus(updated.status);
+            statusSpan.className = 'appointment-card__status ' + statusToneClass(updated.status);
+          }
+
+          // Update action buttons with new toggle state
+          var actionsDiv = card.querySelector('.appt-card-actions');
+          if(actionsDiv){
+            var newCurrentStatus = normalizeStatus(updated.status);
+            var newNextStatus = newCurrentStatus === 'Complete' ? 'Pending' : 'Complete';
+            var newToggleLabel = newNextStatus === 'Complete' ? 'Complete' : 'Set to Pending';
+            var newNextClass = newNextStatus === 'Complete' ? 'btn-complete' : 'btn-pending';
+            var newMessage = newNextStatus === 'Complete' ? 'Mark this appointment as Complete?' : 'Mark this appointment as Pending?';
+            
+            var toggleBtn = actionsDiv.querySelector('[data-admin-status-action]');
+            if(toggleBtn){
+              toggleBtn.textContent = newToggleLabel;
+              toggleBtn.className = 'admin-action-btn appt-status-toggle ' + newNextClass;
+              toggleBtn.setAttribute('data-status', newNextStatus);
+              toggleBtn.setAttribute('data-message', newMessage);
+              toggleBtn.setAttribute('title', newToggleLabel);
+            }
+          }
+
+          if (String(updated.status || '').trim() === 'Complete') {
+            try {
+              var refreshPayload = { ts: Date.now(), apptId: apptId, status: updated.status };
+              var serializedPayload = JSON.stringify(refreshPayload);
+              window.localStorage.setItem('inventory-updated', serializedPayload);
+              window.dispatchEvent(new CustomEvent('inventory-updated', { detail: refreshPayload }));
+              if (window.BroadcastChannel) {
+                if (!window.__inventoryUpdatedChannel) {
+                  window.__inventoryUpdatedChannel = new BroadcastChannel('inventory-updated');
+                }
+                window.__inventoryUpdatedChannel.postMessage({ type: 'inventory-updated', detail: refreshPayload });
+              }
+            } catch (_signalErr) {
+              // non-fatal: dashboard can still refresh on focus/pageshow
+            }
+          }
+
+          // If current view would hide this card after the status change, remove it
+          if(view !== 'All' && normalizeStatus(updated.status) !== view){
+            card.remove();
+            if(!filteredItems().length) render();
+          }
+        } else {
+          // Fallback: re-render full list
+          render();
+        }
+      }catch(err){
+        if(window.showCustomAlert){
+          window.showCustomAlert(err.message || 'Failed to update appointment status', { title:'Appointment Update', confirmText:'OK', tone:'danger' });
+        }
+      }
+    }
+
+    async function deleteAppointment(apptId, cardEl){
+      try{
+        await window.GCECCApi.request('/appointments/' + apptId, { method: 'DELETE' });
+        all = all.filter(function(appt){ return String(appt._id) !== String(apptId); });
+        
+        // Immediately remove the card from DOM
+        if(cardEl) {
+          cardEl.remove();
+        } else {
+          var card = document.querySelector('.appointment-card[data-id="' + apptId + '"]');
+          if(card) card.remove();
+        }
+        
+        // If no cards left in view, show empty message
+        if(!filteredItems().length) render();
+      }catch(err){
+        if(window.showCustomAlert){
+          window.showCustomAlert(err.message || 'Failed to delete appointment', { title:'Appointment Update', confirmText:'OK', tone:'danger' });
+        }
+      }
+    }
+
+    function setButtonProcessing(btn, isProcessing, label){
+      if(!btn) return;
+      if(isProcessing){
+        if(!btn.getAttribute('data-original-text')) btn.setAttribute('data-original-text', btn.textContent || '');
+        btn.textContent = label || 'Processing...';
+        btn.disabled = true;
+        btn.style.opacity = '0.7';
+        btn.style.pointerEvents = 'none';
+        return;
+      }
+      var original = btn.getAttribute('data-original-text');
+      if(original != null) btn.textContent = original;
+      btn.disabled = false;
+      btn.style.opacity = '';
+      btn.style.pointerEvents = '';
+      btn.removeAttribute('data-original-text');
+    }
+
+    function handleAdminActions(e){
+      var btn = e.target.closest('[data-action], [data-admin-status-action], [data-admin-delete-action]');
+      if(!btn) return;
+      e.preventDefault();
+      e.stopPropagation();
+      var apptId = btn.getAttribute('data-id');
+      var card = btn.closest('.appointment-card');
+      var isStatus = btn.getAttribute('data-action') === 'status' || btn.hasAttribute('data-admin-status-action');
+      var isDelete = btn.getAttribute('data-action') === 'delete' || btn.hasAttribute('data-admin-delete-action');
+
+      if(isStatus){
+        var targetStatus = btn.getAttribute('data-status') || 'Complete';
+        var message = btn.getAttribute('data-message') || (targetStatus === 'Complete' ? 'Mark this appointment as Complete?' : 'Mark this appointment as Pending?');
+        var runStatus = function(){
+          setButtonProcessing(btn, true, 'Processing...');
+          updateStatus(apptId, targetStatus, card).finally(function(){ setButtonProcessing(btn, false); });
+        };
+        openConfirm(message, runStatus, targetStatus === 'Complete' ? 'Mark as Complete' : 'Mark as Pending');
+        return;
+      }
+
+      if(isDelete){
+        var deleteMessage = btn.getAttribute('data-message') || 'Are you sure? This will delete the appointment and return the ordered items to stock.';
+        var runDelete = function(){
+          setButtonProcessing(btn, true, 'Processing...');
+          deleteAppointment(apptId, card).finally(function(){ setButtonProcessing(btn, false); });
+        };
+        openConfirm(deleteMessage, runDelete, 'Delete Appointment');
+      }
+    }
+
+    // Event delegation on the appointments list to ensure dynamically rendered cards have working buttons
+    listEl.addEventListener('click', handleAdminActions);
+
+    window.updateStatus = function(id, status, cardEl){ return updateStatus(id, status, cardEl); };
+    window.deleteAppointment = function(id, cardEl){ return deleteAppointment(id, cardEl); };
+    window.handleAdminActions = handleAdminActions;
+
+    function render(){
+      closeMenu();
+      var rows = filteredItems();
+      var emptyMessage = 'No appointments found.';
+      if(view === 'Pending') emptyMessage = 'No pending appointments found.';
+      else if(view === 'Complete') emptyMessage = 'No completed appointments found.';
+      listEl.innerHTML = rows.length ? rows.map(card).join('') : '<section class="appointment-card"><p class="appointments-empty">' + escapeHtml(emptyMessage) + '</p></section>';
+    }
+
+    function syncTabs(){
+      tabButtons.forEach(function(btn){
+        var isActive = btn.getAttribute('data-filter') === view;
+        btn.classList.toggle('is-active', isActive);
+        btn.setAttribute('aria-selected', String(isActive));
+      });
+    }
+
+    async function load(){
+      try{
+        all = await window.GCECCApi.request('/appointments');
+        all = Array.isArray(all) ? all : [];
+
+        // Auto-cancel any expired (past-due) appointments: Pending status, date strictly before today, and stock deducted
+        var today = new Date().toLocaleDateString('en-CA');
+        var expiredAppointments = all.filter(function(appt) {
+          var apptDateKey = String(appt.date || '').trim();
+          var statusValue = normalizeStatus(appt.status);
+          var hasStockDeducted = appt.stockDeducted === true;
+          var hasItems = Array.isArray(appt.items) && appt.items.length > 0;
+          var isExpired = apptDateKey < today && statusValue === 'Pending' && hasStockDeducted && hasItems && !appt.deleted && !appt.deletedAt;
+          
+          if(isExpired) {
+            console.log('[AutoCancel] Identified expired: ' + appt.studentName + ' (ID: ' + appt._id + '), Date: ' + apptDateKey + ', Status: ' + statusValue + ', StockDeducted: ' + hasStockDeducted);
+          }
+          return isExpired;
+        });
+
+        // Auto-cancel each expired appointment
+        if (expiredAppointments.length > 0) {
+          var cancelledCount = 0;
+          var failedCount = 0;
+          for (var i = 0; i < expiredAppointments.length; i++) {
+            var appt = expiredAppointments[i];
+            try {
+              // Call DELETE to trigger inventory restoration on backend
+              console.log('[AutoCancel] Deleting appointment ' + appt._id + ' for ' + appt.studentName + '...');
+              var deleteResponse = await window.GCECCApi.request('/appointments/' + appt._id, { method: 'DELETE' });
+              console.log('[AutoCancel] Successfully deleted ' + appt._id + '. Response:', deleteResponse);
+              cancelledCount++;
+            } catch (err) {
+              failedCount++;
+              console.error('[AutoCancel] Failed to auto-cancel appointment ' + appt._id + ':', err);
+              console.error('[AutoCancel] Error details:', {
+                message: err.message,
+                status: err.status,
+                response: err.response,
+              });
+            }
+          }
+          
+          if (cancelledCount > 0) {
+            // After auto-cancellation, sync inventory to ensure stock is properly recalculated
+            console.log('[System] Syncing inventory after auto-cancellation...');
+            try {
+              await window.GCECCApi.request('/appointments/sync-inventory', { method: 'POST' });
+              console.log('[System] Inventory sync completed.');
+            } catch (syncErr) {
+              // Frontend Error Catching: Alert admin if sync returns an error
+              console.error('[System] Inventory sync failed:', syncErr);
+              var syncErrorMsg = '[ADMIN ALERT] Inventory sync failed after cancelling ' + cancelledCount + ' order(s). Stock may not be correctly restored. Error: ' + (syncErr.message || 'Unknown error');
+              console.error(syncErrorMsg);
+              if (window.showCustomAlert) {
+                window.showCustomAlert(syncErrorMsg, 'error');
+              } else {
+                alert(syncErrorMsg);
+              }
+            }
+          }
+          
+          console.log('[System] Auto-cancelled ' + cancelledCount + ' past-due orders and restored stock.');
+          if(failedCount > 0) {
+            console.warn('[AutoCancel] Failed to cancel ' + failedCount + ' appointments. Check console logs above.');
+          }
+          
+          // Re-fetch after auto-cancellation
+          all = await window.GCECCApi.request('/appointments');
+          all = Array.isArray(all) ? all : [];
+        }
+
+        // Sort all appointments by date and time before rendering
+        all = all.sort(compareAppointments);
+        render();
+      }catch(err){
+        listEl.innerHTML = '<section class="appointment-card"><p class="appointments-empty">' + escapeHtml(err.message || 'Failed to load appointments') + '</p></section>';
+        if(window.showCustomAlert){
+          window.showCustomAlert(err.message || 'Failed to load appointments', { title:'Appointments', confirmText:'OK', tone:'danger' });
+        }
+      }
+    }
+
+    tabButtons.forEach(function(btn){
+      btn.addEventListener('click', function(){
+        view = btn.getAttribute('data-filter') || 'All';
+        syncTabs();
+        render();
+      });
+    });
+
+    rootEl.addEventListener('click', function(e){
+      var actionBtn = e.target.closest('[data-admin-status-action]');
+      if(actionBtn){
+        e.preventDefault();
+        e.stopPropagation();
+        var apptId = actionBtn.getAttribute('data-id');
+        var status = actionBtn.getAttribute('data-status');
+        var message = actionBtn.getAttribute('data-message') || 'Are you sure?';
+        closeMenu();
+        openConfirm(message, function(){ updateStatus(apptId, status); }, status === 'Complete' ? 'Mark as Complete' : 'Confirm Action');
+        return;
+      }
+
+      var deleteBtn = e.target.closest('[data-admin-delete-action]');
+      if(deleteBtn){
+        e.preventDefault();
+        e.stopPropagation();
+        var deleteId = deleteBtn.getAttribute('data-id');
+        var deleteMessage = deleteBtn.getAttribute('data-message') || 'Cancel and delete this appointment?';
+        var deleteCard = deleteBtn.closest('.appointment-card');
+        closeMenu();
+        openConfirm(deleteMessage, function(){ deleteAppointment(deleteId, deleteCard); }, 'Delete Appointment');
+        return;
+      }
+
+      var menuBtn = e.target.closest('.appointment-card__status');
+      if(menuBtn){
+        var cardEl = menuBtn.closest('.appointment-card');
+        var menu = cardEl ? cardEl.querySelector('.appt-status-menu') : null;
+        if(menu){
+          if(activeMenu && activeMenu !== menu) activeMenu.classList.remove('is-open');
+          menu.classList.toggle('is-open');
+          activeMenu = menu.classList.contains('is-open') ? menu : null;
+        }
+      }
+    });
+
+    confirmModal.addEventListener('click', function(e){
+      if(e.target === confirmModal || e.target.hasAttribute('data-close-confirm-modal')) closeConfirm();
+    });
+    confirmNoBtn.addEventListener('click', closeConfirm);
+    confirmYesBtn.addEventListener('click', function(){
+      var cb = pendingConfirm;
+      closeConfirm();
+      if(typeof cb === 'function') cb();
+    });
+
+    document.addEventListener('click', function(e){
+      if(!e.target.closest('.appointment-card__status')) closeMenu();
+    });
+
+    setInterval(function(){
+      if(!document.hidden) load();
+    }, 15000);
+
+    document.addEventListener('visibilitychange', function(){
+      if(!document.hidden) load();
+    });
+
+    syncTabs();
+    load();
+  })();
+  </script>
+</body>
+</html>

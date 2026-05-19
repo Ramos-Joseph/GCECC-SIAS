@@ -1,0 +1,676 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GCECC-IAS | Reschedule</title>
+  <link rel="stylesheet" href="../shared/gccasClone.css">
+  <link rel="stylesheet" href="../dashboardPage/dashboardPage.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    .nav-icon {
+      width: 24px;
+      height: 24px;
+      padding: 0;
+    }
+
+    .nav-item.is-active .nav-icon {
+      width: 24px;
+      height: 24px;
+      padding: 0;
+      background: transparent;
+      box-shadow: none;
+    }
+
+    .reschedule-shell {
+      display: grid;
+      gap: 18px;
+    }
+
+    .reschedule-card {
+      padding: 24px;
+      display: grid;
+      gap: 18px;
+    }
+
+    .reschedule-grid {
+      display: grid;
+      gap: 16px;
+    }
+
+    .calendar-shell {
+      border: 1px solid #dfe6df;
+      border-radius: 16px;
+      padding: 16px;
+      background: #fff;
+    }
+
+    .calendar-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .calendar-month-label {
+      font-weight: 700;
+      color: var(--text-dark);
+    }
+
+    .calendar-nav {
+      display: flex;
+      gap: 8px;
+    }
+
+    .calendar-nav button {
+      width: 40px;
+      height: 40px;
+      border: 1px solid #dfe6df;
+      border-radius: 10px;
+      background: #f8faf8;
+      color: var(--text-dark);
+      cursor: pointer;
+    }
+
+    .calendar-grid {
+      display: grid;
+      grid-template-columns: repeat(7, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .calendar-day-header {
+      text-align: center;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      padding: 4px 0;
+    }
+
+    .calendar-day {
+      min-height: 42px;
+      border-radius: 10px;
+      border: 1px solid #dfe6df;
+      background: #fff;
+      color: var(--text-dark);
+      cursor: pointer;
+    }
+
+    .calendar-day.inactive,
+    .calendar-day.is-disabled {
+      background: #f3f5f3;
+      color: #9ba39b;
+      cursor: not-allowed;
+      border-style: dashed;
+    }
+
+    .calendar-day.selected {
+      border-color: var(--brand-green);
+      box-shadow: 0 0 0 2px rgba(4, 149, 22, 0.12);
+    }
+
+    .calendar-day.fully-booked {
+      opacity: 0.55;
+    }
+
+    .time-grid-shell {
+      border: 1px solid #dfe6df;
+      border-radius: 16px;
+      padding: 16px;
+      background: #fff;
+    }
+
+    .time-slot-list {
+      display: grid;
+      gap: 10px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .time-slot-option,
+    .time-slot-empty {
+      border: 1px solid #dfe6df;
+      border-radius: 12px;
+      padding: 10px 12px;
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      align-items: center;
+      background: #fff;
+    }
+
+    .time-slot-option {
+      cursor: pointer;
+    }
+
+    .time-slot-option.is-selected {
+      border-color: var(--brand-green);
+      box-shadow: 0 0 0 2px rgba(4, 149, 22, 0.12);
+    }
+
+    .reschedule-field {
+      display: grid;
+      gap: 8px;
+    }
+
+    .reschedule-label {
+      font-weight: 600;
+      color: var(--text-dark);
+    }
+
+    .reschedule-actions {
+      display: flex;
+      gap: 12px;
+      width: 100%;
+    }
+
+    .btn {
+      border: 0;
+      border-radius: 6px;
+      padding: 10px 24px;
+      font: inherit;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 150ms ease, box-shadow 150ms ease, background-color 150ms ease;
+      flex: 1;
+      text-decoration: none;
+    }
+
+    .btn:active {
+      transform: translateY(1px);
+    }
+
+    .btn-primary {
+      background: var(--btn-fill);
+      color: #fff;
+      box-shadow: var(--btn-shadow);
+    }
+
+    .btn-secondary {
+      background: #f0f3f0;
+      color: #274728;
+      border: 1px solid #dfe8df;
+    }
+
+    .btn-secondary:hover {
+      background: #e6ebe6;
+    }
+
+    .btn-primary:hover {
+      filter: brightness(0.98);
+    }
+
+    .helper-note {
+      margin: 0;
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+
+    .select-input,
+    .text-input {
+      width: 100%;
+      min-height: 44px;
+      border-radius: 12px;
+      border: 1px solid #dfe6df;
+      background: #fff;
+      padding: 10px 12px;
+      font: inherit;
+      color: var(--text-dark);
+    }
+
+    .select-input:disabled {
+      background: #f2f4f2;
+      color: #919891;
+    }
+
+    .time-slot-list {
+      display: grid;
+      gap: 8px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .time-slot-option {
+      border: 1px solid #dfe6df;
+      border-radius: 12px;
+      padding: 10px 12px;
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      align-items: center;
+      background: #fff;
+    }
+
+    .time-slot-option.is-full {
+      opacity: 0.5;
+      background: #f8f9f8;
+    }
+
+    .time-slot-option.is-selected {
+      border-color: var(--brand-green);
+      box-shadow: 0 0 0 2px rgba(4, 149, 22, 0.12);
+    }
+
+    @media (max-width: 720px) {
+      .reschedule-actions {
+        flex-direction: column;
+      }
+
+      .time-slot-option {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="dashboard-page" aria-label="Reschedule page">
+    <header class="dashboard-header">
+      <nav class="top-nav" aria-label="Main navigation">
+        <button type="button" class="nav-logo-button" aria-label="Toggle navigation" aria-expanded="true">
+          <img class="nav-logo" src="../loadingPage/gc_Logo.png" alt="Gordon College logo">
+        </button>
+        <ul class="nav-menu" role="list">
+          <li><a class="nav-item" href="../dashboardPage/dashboardPage.html"><svg viewBox="0 0 24 24" aria-hidden="true" class="nav-icon" focusable="false"><path d="M3 10.4L12 3l9 7.4V21a1 1 0 0 1-1 1h-5v-7h-6v7H4a1 1 0 0 1-1-1V10.4z" fill="currentColor"></path></svg><span class="nav-label">Dashboard</span></a></li>
+          <li><a class="nav-item" href="placeOrder.html"><svg viewBox="0 0 24 24" aria-hidden="true" class="nav-icon" focusable="false"><path d="M7 4V3a1 1 0 0 1 2 0v1h6V3a1 1 0 0 1 2 0v1h4a1 1 0 0 1 1 1v2H2V5a1 1 0 0 1 1-1h4zm-1 4h14l-1 10a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2l-1-10zm6 3a1 1 0 1 0-2 0v4a1 1 0 1 0 2 0V9zm4 0a1 1 0 1 0-2 0v4a1 1 0 1 0 2 0V9z" fill="currentColor"></path></svg><span class="nav-label">Order</span></a></li>
+          <li><a class="nav-item is-active" href="myAppointments.html" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true" class="nav-icon" focusable="false"><path d="M7 2h2v2h6V2h2v2h2a2 2 0 0 1 2 2v13a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3V6a2 2 0 0 1 2-2h2V2zm11 8H6v9h12v-9zm-8 2h4v2h-4v-2zm0 3h6v2h-6v-2z" fill="currentColor"></path></svg><span class="nav-label">Appointments</span></a></li>
+          <li><a class="nav-item" data-logout href="#"><svg viewBox="0 0 24 24" aria-hidden="true" class="nav-icon" focusable="false"><path d="M10 3h8a2 2 0 0 1 2 2v5h-2V5h-8v14h8v-5h2v5a2 2 0 0 1-2 2h-8a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zm-5 8h9.2l-2.6-2.6L13 7l5 5-5 5-1.4-1.4 2.6-2.6H5v-2z" fill="currentColor"></path></svg><span class="nav-label">Logout</span></a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <section class="dashboard-content dash-shell reschedule-shell" aria-labelledby="reschedule-title">
+      <header class="gccas-page-header dash-shell-header">
+        <h1 id="reschedule-title" class="gccas-page-header__title">Reschedule Appointment</h1>
+        <p class="gccas-page-header__subtitle">Choose a new appointment date and time from the live schedule.</p>
+      </header>
+
+      <article class="appointment-card reschedule-card">
+        <div class="reschedule-grid">
+          <div class="details-row">
+            <span class="details-label">Order ID</span>
+            <span class="details-value" id="orderIdTxt">-</span>
+          </div>
+          <div class="reschedule-field">
+            <label class="reschedule-label" for="newDateInput">New Date</label>
+            <input id="newDateInput" class="text-input" type="hidden" min="">
+            <div id="calendarContainer" class="calendar-shell" aria-label="Reschedule calendar"></div>
+          </div>
+          <div class="reschedule-field">
+            <label class="reschedule-label" for="newTimeInput">New Time Slot</label>
+            <input id="newTimeInput" class="text-input" type="hidden">
+            <div class="time-grid-shell">
+              <div class="time-slot-list" id="slotPreview" aria-label="Available time slots"></div>
+            </div>
+          </div>
+          <p class="helper-note">Slots are generated from the admin time configuration and hidden when full.</p>
+        </div>
+
+        <div class="reschedule-actions">
+          <button class="btn btn-secondary" id="cancelReschedule" type="button">Cancel</button>
+          <button class="btn btn-primary" id="confirmReschedule" type="button">Reschedule</button>
+        </div>
+        <p class="helper-note" id="resMsg"></p>
+      </article>
+    </section>
+  </main>
+
+  <script src="../shared/store.js"></script>
+  <script src="../shared/api.js"></script>
+  <script src="../shared/global_logic.js"></script>
+  <script>
+    (function () {
+      'use strict';
+
+      var state = {
+        appointments: [],
+        timeSlots: [],
+        capacity: {},
+        timeConfig: null,
+        selectedDate: '',
+        selectedTime: '',
+        calendarMonth: new Date(),
+        currentAppointmentId: '',
+      };
+
+      function escapeHtml(text) {
+        return String(text || '').replace(/[&<>"]/g, function (m) {
+          return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[m];
+        });
+      }
+
+      function timeStringToMinutes(timeStr) {
+        if (!timeStr) return 0;
+        var parts = String(timeStr).trim().match(/(\d+):(\d+)\s*(am|pm)?/i);
+        if (!parts) return 0;
+        var hours = parseInt(parts[1], 10);
+        var minutes = parseInt(parts[2], 10);
+        var meridiem = parts[3] ? String(parts[3]).toLowerCase() : '';
+        if (meridiem === 'pm' && hours !== 12) hours += 12;
+        if (meridiem === 'am' && hours === 12) hours = 0;
+        return hours * 60 + minutes;
+      }
+
+      function minutesToTimeString(minutes) {
+        var hours = Math.floor(minutes / 60);
+        var mins = minutes % 60;
+        // Normalize hours to 0-23 range for midnight wrap-around
+        hours = hours % 24;
+        var meridiem = hours >= 12 ? 'pm' : 'am';
+        var displayHours = hours === 0 ? 12 : (hours > 12 ? hours - 12 : hours);
+        return displayHours + ':' + (mins < 10 ? '0' + mins : mins) + ' ' + meridiem;
+      }
+
+      function formatTimeDisplay(timeStr) {
+        return String(timeStr || '').trim().replace(/12:00\s*AM/gi, '11:59 PM');
+      }
+
+      function formatDisplayDate(dateValue) {
+        if (!dateValue) return '-';
+        var dateObj = new Date(dateValue + 'T00:00:00');
+        if (isNaN(dateObj.getTime())) return String(dateValue);
+        return dateObj.toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' });
+      }
+
+      function getSlotCapacity(slotLabel) {
+        var config = state.timeConfig || {};
+        var capacityMap = config.capacity && typeof config.capacity === 'object' ? config.capacity : null;
+        var fallback = Number(config.maxCapacity || 1);
+        if (!fallback || fallback < 1) fallback = 1;
+        if (capacityMap && Number(capacityMap[slotLabel]) > 0) return Number(capacityMap[slotLabel]);
+        return fallback > 0 ? fallback : 1;
+      }
+
+      function isDayEnabled(dateObj) {
+        if (!state.timeConfig) return true;
+        var names = ['sunday','monday','tuesday','wednesday','thursday','friday','saturday'];
+        var prop = names[dateObj.getDay()] + 'Enabled';
+        if (Object.prototype.hasOwnProperty.call(state.timeConfig, prop)) {
+          return state.timeConfig[prop] !== false;
+        }
+        return true;
+      }
+
+      function isCountableAppointment(appt) {
+        return !!appt && String(appt.status || '').trim() !== 'Not Complete';
+      }
+
+      async function loadAppointmentsAndTimeSlots() {
+        try {
+          var appts = await window.GCECCApi.request('/appointments');
+          state.appointments = Array.isArray(appts) ? appts : [];
+
+          var config = await window.GCECCApi.request('/time-config');
+          if (config) {
+            state.timeConfig = config;
+            state.capacity = config.capacity || {};
+          }
+        } catch (err) {
+          console.warn('Failed to load appointments/time slots:', err);
+        }
+      }
+
+      function generateTimeSlots(config) {
+        var startMin = timeStringToMinutes(config.workStart || '08:00');
+        var endMin = timeStringToMinutes(config.workEnd || '17:00');
+        var interval = Number(config.slotMinutes || 30);
+        var breakStart = config.breakStart ? timeStringToMinutes(config.breakStart) : null;
+        var breakEnd = config.breakEnd ? timeStringToMinutes(config.breakEnd) : null;
+        var slots = [];
+
+        for (var current = startMin; current < endMin; current += interval) {
+          var nextTime = current + interval;
+          if (breakStart !== null && breakEnd !== null && !(nextTime <= breakStart || current >= breakEnd)) {
+            continue;
+          }
+          var slotLabel = formatTimeDisplay(minutesToTimeString(current) + ' - ' + (nextTime >= 24 * 60 ? '11:59 PM' : minutesToTimeString(nextTime)));
+          if (/12:00\s*AM/i.test(slotLabel)) {
+            continue;
+          }
+          slots.push(slotLabel);
+        }
+
+        return slots;
+      }
+
+      function renderCalendar() {
+        var calendarContainer = document.getElementById('calendarContainer');
+        if (!calendarContainer) return;
+
+        var month = state.calendarMonth;
+        var monthLabel = month.toLocaleDateString('en-US', { month: 'long', year: 'numeric' });
+        var firstDay = new Date(month.getFullYear(), month.getMonth(), 1).getDay();
+        var daysInMonth = new Date(month.getFullYear(), month.getMonth() + 1, 0).getDate();
+        var daysInPrevMonth = new Date(month.getFullYear(), month.getMonth(), 0).getDate();
+
+        var html = '<div class="calendar-header">'
+          + '<span class="calendar-month-label">' + escapeHtml(monthLabel) + '</span>'
+          + '<div class="calendar-nav">'
+          + '<button type="button" id="calendarPrev" aria-label="Previous month">‹</button>'
+          + '<button type="button" id="calendarNext" aria-label="Next month">›</button>'
+          + '</div>'
+          + '</div>'
+          + '<div class="calendar-grid">';
+
+        ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].forEach(function (day) {
+          html += '<div class="calendar-day-header">' + day + '</div>';
+        });
+
+        for (var i = firstDay - 1; i >= 0; i--) {
+          html += '<div class="calendar-day inactive">' + (daysInPrevMonth - i) + '</div>';
+        }
+
+        var today = new Date();
+        today.setHours(0, 0, 0, 0);
+
+        var apptCountByDate = {};
+        state.appointments.forEach(function (appt) {
+          if (appt.date && isCountableAppointment(appt) && String(appt._id || '') !== String(state.currentAppointmentId || '')) {
+            apptCountByDate[appt.date] = (apptCountByDate[appt.date] || 0) + 1;
+          }
+        });
+
+        var totalCapacity = 0;
+        Object.keys(state.capacity || {}).forEach(function (slot) {
+          totalCapacity += (state.capacity[slot] || 10);
+        });
+
+        for (var d = 1; d <= daysInMonth; d++) {
+          var dateObj = new Date(month.getFullYear(), month.getMonth(), d);
+          dateObj.setHours(0, 0, 0, 0);
+          var y = dateObj.getFullYear();
+          var m = String(dateObj.getMonth() + 1).padStart(2, '0');
+          var dayNum = String(dateObj.getDate()).padStart(2, '0');
+          var dateStr = y + '-' + m + '-' + dayNum;
+          var isSelected = state.selectedDate === dateStr;
+          var isPast = dateObj < today;
+          var isDayAllowed = isDayEnabled(dateObj);
+          var apptCount = apptCountByDate[dateStr] || 0;
+          var isFullyBooked = totalCapacity > 0 && apptCount >= totalCapacity;
+          var cls = 'calendar-day';
+          if (isSelected) cls += ' selected';
+          if (isPast || !isDayAllowed) cls += ' is-disabled';
+          if (isFullyBooked) cls += ' fully-booked';
+          var disabledAttr = (isPast || isFullyBooked || !isDayAllowed) ? ' disabled' : '';
+          var title = isFullyBooked ? 'Fully Booked' : (!isDayAllowed ? 'Bookings are disabled on this day' : '');
+          html += '<button type="button" class="' + cls + '" data-date="' + dateStr + '" ' + disabledAttr + ' title="' + escapeHtml(title) + '">' + d + (isFullyBooked ? '*' : '') + '</button>';
+        }
+
+        for (var j = 1; j <= (42 - firstDay - daysInMonth); j++) {
+          html += '<div class="calendar-day inactive">' + j + '</div>';
+        }
+
+        html += '</div>';
+        calendarContainer.innerHTML = html;
+
+        document.getElementById('calendarPrev').addEventListener('click', function () {
+          state.calendarMonth = new Date(state.calendarMonth.getFullYear(), state.calendarMonth.getMonth() - 1);
+          renderCalendar();
+        });
+
+        document.getElementById('calendarNext').addEventListener('click', function () {
+          state.calendarMonth = new Date(state.calendarMonth.getFullYear(), state.calendarMonth.getMonth() + 1);
+          renderCalendar();
+        });
+
+        var calendarDays = calendarContainer.querySelectorAll('.calendar-day:not(.inactive):not(.is-disabled):not([disabled])');
+        calendarDays.forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            state.selectedDate = btn.getAttribute('data-date');
+            state.selectedTime = '';
+            document.getElementById('newDateInput').value = state.selectedDate;
+            document.getElementById('newTimeInput').value = '';
+            renderCalendar();
+            renderTimeSlots();
+          });
+        });
+      }
+
+      function renderTimeSlots() {
+        var preview = document.getElementById('slotPreview');
+        var select = document.getElementById('newTimeInput');
+        var config = state.timeConfig || {};
+        var selectedDateObj = state.selectedDate ? new Date(state.selectedDate + 'T00:00:00') : null;
+
+        if (!selectedDateObj || isNaN(selectedDateObj.getTime())) {
+          select.value = '';
+          preview.innerHTML = '<div class="time-slot-empty">Select a date to view time slots.</div>';
+          return;
+        }
+
+        if (!isDayEnabled(selectedDateObj)) {
+          select.value = '';
+          preview.innerHTML = '<div class="time-slot-empty">Bookings are not available on this day.</div>';
+          return;
+        }
+
+        var slots = generateTimeSlots(config);
+        var counts = {};
+        var now = new Date();
+        var today = new Date();
+        today.setHours(0, 0, 0, 0);
+        var isToday = selectedDateObj.getTime() === today.getTime();
+        var currentTimeInMinutes = now.getHours() * 60 + now.getMinutes();
+
+        state.appointments.forEach(function (appt) {
+          if (appt.date === state.selectedDate && appt.timeRange && isCountableAppointment(appt) && String(appt._id || '') !== String(state.currentAppointmentId || '')) {
+            counts[appt.timeRange] = (counts[appt.timeRange] || 0) + 1;
+          }
+        });
+
+        preview.innerHTML = '';
+        select.value = '';
+
+        slots.forEach(function (slotLabel) {
+          var count = counts[slotLabel] || 0;
+          var capacity = getSlotCapacity(slotLabel);
+          var isFull = count >= capacity;
+          var slotStartTime = slotLabel.split(' - ')[0];
+          var slotStartMinutes = timeStringToMinutes(slotStartTime);
+          var isPastSlot = isToday && slotStartMinutes <= currentTimeInMinutes;
+          if (isFull || isPastSlot) {
+            return;
+          }
+
+          var btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'time-slot-option' + (state.selectedTime === slotLabel ? ' is-selected' : '');
+          btn.setAttribute('data-time', slotLabel);
+          btn.innerHTML = '<span>' + escapeHtml(slotLabel) + '</span><span>' + count + ' booked</span>';
+          btn.addEventListener('click', function () {
+            state.selectedTime = slotLabel;
+            select.value = slotLabel;
+            document.getElementById('newTimeInput').value = slotLabel;
+            renderTimeSlots();
+          });
+          preview.appendChild(btn);
+        });
+
+        if (!preview.children.length) {
+          preview.innerHTML = '<div class="time-slot-empty">No slots available.</div>';
+        }
+      }
+
+      (async function () {
+        if (!window.GCECCApi.getToken()) {
+          window.location.replace('../loginPage/loginPage.html');
+          return;
+        }
+
+        var params = new URLSearchParams(window.location.search);
+        var id = params.get('id') || sessionStorage.getItem('gcecc_last_appt_id');
+        var resMsg = document.getElementById('resMsg');
+        var today = new Date();
+        today.setHours(0, 0, 0, 0);
+        var todayStr = today.getFullYear() + '-' + String(today.getMonth() + 1).padStart(2, '0') + '-' + String(today.getDate()).padStart(2, '0');
+
+        if (!id) {
+          resMsg.textContent = 'Missing appointment reference.';
+          return;
+        }
+
+        try {
+          document.getElementById('newDateInput').min = todayStr;
+
+          state.currentAppointmentId = id;
+          await loadAppointmentsAndTimeSlots();
+
+          var appt = state.appointments.find(function (x) { return x._id === id; });
+          if (!appt) {
+            resMsg.textContent = 'Appointment not found.';
+            return;
+          }
+
+          document.getElementById('orderIdTxt').textContent = appt.orderId;
+          state.selectedDate = appt.date;
+          state.selectedTime = appt.timeRange;
+          state.calendarMonth = new Date(appt.date + 'T00:00:00');
+          document.getElementById('newDateInput').value = state.selectedDate;
+          document.getElementById('newTimeInput').value = state.selectedTime;
+
+          renderCalendar();
+          renderTimeSlots();
+        } catch (err) {
+          resMsg.textContent = err.message || 'Failed to load appointment';
+        }
+
+        document.getElementById('slotPreview').addEventListener('click', function (e) {
+          var btn = e.target.closest('[data-time]');
+          if (!btn) return;
+          state.selectedTime = btn.getAttribute('data-time');
+          document.getElementById('newTimeInput').value = state.selectedTime;
+          renderTimeSlots();
+        });
+
+        document.getElementById('confirmReschedule').addEventListener('click', async function () {
+          try {
+            await window.GCECCApi.request('/appointments/' + id + '/reschedule', {
+              method: 'PATCH',
+              body: JSON.stringify({
+                date: document.getElementById('newDateInput').value,
+                timeRange: document.getElementById('newTimeInput').value
+              })
+            });
+            window.location.replace('rescheduleDone.html?id=' + id);
+          } catch (err) {
+            resMsg.textContent = err.message || 'Failed to reschedule';
+          }
+        });
+
+        document.getElementById('cancelReschedule').addEventListener('click', function () {
+          window.location.replace('myAppointments.html');
+        });
+      })();
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,310 @@
+.time-config-page {
+  gap: 16px;
+}
+
+.time-config-shell-card {
+  display: grid;
+  gap: 16px;
+  padding: 18px;
+}
+
+.time-config-panel {
+  display: grid;
+  gap: 14px;
+}
+
+.time-config-card {
+  background: var(--surface-white);
+  border: 1px solid var(--card-border);
+  border-radius: 20px;
+  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.08), 0 4px 12px -4px rgba(0, 0, 0, 0.06);
+}
+
+.time-config-tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  background: #f0f2f0;
+  border: 1px solid #d6ddd7;
+  border-radius: 999px;
+  padding: 3px;
+  box-shadow: inset 0 4px 10px rgba(0, 0, 0, 0.12), inset 0 -1px 2px rgba(255, 255, 255, 0.95);
+}
+
+.time-config-tab {
+  border: 0;
+  background: transparent;
+  border-radius: 999px;
+  padding: 10px 14px;
+  font: inherit;
+  font-weight: 700;
+  color: #19831f;
+  cursor: pointer;
+  transition: background-color 180ms ease, color 180ms ease, box-shadow 180ms ease;
+}
+
+.time-config-tab.is-active {
+  background: #52b95f;
+  color: #fff;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+}
+
+.time-config-section-title {
+  margin: 0;
+  color: var(--text-heading-green);
+  font-size: 1.12rem;
+  font-weight: 700;
+}
+
+.time-config-note {
+  border: 1px solid #e0c35a;
+  background: #f7efcf;
+  border-radius: 14px;
+  padding: 11px 14px;
+  display: grid;
+  gap: 6px;
+}
+
+.time-config-note p {
+  margin: 0;
+  color: #2c342d;
+  font-size: 0.9rem;
+}
+
+.time-config-note strong {
+  color: #4b3f06;
+}
+
+.time-config-grid {
+  display: grid;
+  gap: 12px;
+}
+
+.time-config-grid.two {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.time-config-label {
+  display: grid;
+  gap: 8px;
+  color: #344337;
+  font-size: 0.88rem;
+  font-weight: 600;
+}
+
+.time-config-select {
+  width: 100%;
+  min-height: 50px;
+  border: 1px solid #d6d6d6;
+  border-radius: 16px;
+  background: #efefef;
+  padding: 12px 14px;
+  font: inherit;
+  color: #202520;
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.05);
+}
+
+.time-config-select:focus {
+  outline: none;
+  border-color: #a3caa8;
+  box-shadow: 0 0 0 3px rgba(70, 179, 88, 0.16), inset 0 2px 4px rgba(0, 0, 0, 0.05);
+}
+
+.time-config-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 4px;
+}
+
+.time-config-actions--center {
+  justify-content: center;
+}
+
+.time-config-btn {
+  border: 0;
+  border-radius: 14px;
+  padding: 12px 16px;
+  min-height: 48px;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.18s ease, box-shadow 0.18s ease, transform 0.18s ease;
+}
+
+.time-config-btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.time-config-btn--default {
+  min-width: min(240px, 100%);
+  background: #ebebeb;
+  color: #222;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+}
+
+.time-config-btn--default:hover {
+  background: #e1e1e1;
+}
+
+.time-config-btn--confirm {
+  min-width: min(240px, 100%);
+  background: linear-gradient(180deg, #57c569 0%, #28a548 100%);
+  color: #fff;
+  box-shadow: 0 6px 16px rgba(40, 165, 72, 0.24);
+}
+
+.time-config-btn--confirm:hover {
+  background: linear-gradient(180deg, #63ce75 0%, #2db04f 100%);
+}
+
+.time-config-calendar-head {
+  display: grid;
+  grid-template-columns: 32px 1fr 32px;
+  align-items: center;
+  gap: 8px;
+}
+
+.time-config-month-btn {
+  border: 1px solid #d6ddd6;
+  background: #f6f8f6;
+  border-radius: 50%;
+  width: 32px;
+  height: 32px;
+  cursor: pointer;
+  color: #2f4131;
+}
+
+.time-config-month-label {
+  margin: 0;
+  text-align: center;
+  font-size: 1rem;
+  color: #232a23;
+}
+
+.time-config-calendar {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.time-config-weekday,
+.time-config-day {
+  min-height: 34px;
+  border-radius: 8px;
+  display: grid;
+  place-items: center;
+  font-size: 0.78rem;
+}
+
+.time-config-weekday {
+  color: #6d776e;
+  font-weight: 600;
+}
+
+.time-config-day {
+  border: 1px solid #dbe3dc;
+  background: #f8faf8;
+  color: #2b332b;
+  cursor: pointer;
+}
+
+.time-config-day.is-selected {
+  border-color: #1f9a3e;
+  box-shadow: 0 0 0 2px rgba(31, 154, 62, 0.18);
+}
+
+.time-config-day.has-override {
+  background: #e7f6e8;
+  border-color: #88c595;
+}
+
+.time-config-day.is-disabled {
+  color: #a9b2aa;
+  background: #f1f3f1;
+  border-color: #e4e8e4;
+  opacity: 1;
+  cursor: not-allowed;
+}
+
+.time-config-pick-title {
+  margin: 4px 0 0;
+  font-size: 1rem;
+  color: #1f2a1f;
+}
+
+.time-config-selected-date {
+  margin: 0;
+  color: #4f5e50;
+  font-size: 0.86rem;
+}
+
+.is-hidden {
+  display: none !important;
+}
+
+/* Toggle Switch Styles */
+.switch {
+  position: relative;
+  display: inline-block;
+  width: 40px;
+  height: 20px;
+}
+
+.switch input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.slider {
+  position: absolute;
+  cursor: pointer;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: #ccc;
+  transition: 0.4s;
+  border-radius: 20px;
+}
+
+.slider:before {
+  position: absolute;
+  content: "";
+  height: 14px;
+  width: 14px;
+  left: 3px;
+  bottom: 3px;
+  background-color: white;
+  transition: 0.4s;
+  border-radius: 50%;
+}
+
+input:checked + .slider {
+  background-color: #049516;
+}
+
+input:checked + .slider:before {
+  transform: translateX(20px);
+}
+
+@media (max-width: 900px) {
+  .time-config-grid.two {
+    grid-template-columns: 1fr;
+  }
+
+  .time-config-actions {
+    justify-content: center;
+  }
+
+  .time-config-btn--default {
+    min-width: 0;
+    width: 100%;
+  }
+
+  .time-config-btn--confirm {
+    min-width: 0;
+    width: 100%;
+  }
+}

@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GCECC-IAS | Loading</title>
+  <link rel="stylesheet" href="loadingPage/loadingPage.css?v=20260428c">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="loading-container">
+    <img src="loadingPage/gc_Logo.png" alt="GC Logo" class="gcLogo">
+    <div class="logoTitle">
+      <h1 class="greenTitle">GORDON COLLEGE</h1>
+      <p class="whiteSubtitle"><b>Employees Consumer Cooperative Inventory and Appointment System</b></p>
+    </div>
+  </div>
+
+  <p class="continue-text" id="continue-text">Click here to continue</p>
+
+  <script>
+    const continueText = document.getElementById("continue-text");
+    if (continueText) {
+      continueText.addEventListener("click", () => {
+        window.location.href = "loginPage/loginPage.html";
+      });
+    }
+  </script>
+</body>
+</html>

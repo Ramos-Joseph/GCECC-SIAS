@@ -1,0 +1,27 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Item Details</title><link rel="stylesheet" href="../shared/gccasClone.css"><link rel="stylesheet" href="../shared/global_style.css"></head>
+<body data-admin-page="true">
+<header class="dashboard-header"><nav class="top-nav"><button type="button" class="nav-logo-button"><img class="nav-logo" src="../loadingPage/gc_Logo.png" alt="Gordon College logo"></button><ul class="nav-menu"><li><a class="nav-item" href="dashboard.html"><svg viewBox="0 0 24 24" class="nav-icon" aria-hidden="true"><path d="M3 10.4L12 3l9 7.4V21a1 1 0 0 1-1 1h-5v-7h-6v7H4a1 1 0 0 1-1-1V10.4z" fill="currentColor"></path></svg><span class="nav-label">Dashboard</span></a></li><li><a class="nav-item is-active" href="inventory.html"><svg viewBox="0 0 24 24" class="nav-icon" aria-hidden="true"><path d="M4 5h16v4H4zM4 11h16v8H4z" fill="currentColor"></path></svg><span class="nav-label">Inventory</span></a></li><li><a class="nav-item" href="timeConfig.html"><svg viewBox="0 0 24 24" class="nav-icon" aria-hidden="true"><path d="M12 1a11 11 0 1 1 0 22 11 11 0 0 1 0-22zm1 6h-2v6l5 3 .9-1.6-3.9-2.3V7z" fill="currentColor"></path></svg><span class="nav-label">Time Slot</span></a></li><li><a class="nav-item" href="appointments.html"><svg viewBox="0 0 24 24" class="nav-icon" aria-hidden="true"><path d="M7 2h2v2h6V2h2v2h2a2 2 0 0 1 2 2v13a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3V6a2 2 0 0 1 2-2h2V2zm11 8H6v9h12v-9zm-8 2h4v2h-4v-2zm0 3h6v2h-6v-2z" fill="currentColor"></path></svg><span class="nav-label">Appointments</span></a></li><li><a class="nav-item" data-logout href="#"><svg viewBox="0 0 24 24" class="nav-icon" aria-hidden="true"><path d="M10 3h8a2 2 0 0 1 2 2v5h-2V5h-8v14h8v-5h2v5a2 2 0 0 1-2 2h-8a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zm-5 8h9.2l-2.6-2.6L13 7l5 5-5 5-1.4-1.4 2.6-2.6H5v-2z" fill="currentColor"></path></svg><span class="nav-label">Logout</span></a></li></ul></nav></header>
+<main class="page-content"><h1 class="page-title">Item Details</h1><section class="config-card" id="details-wrap"><p>Loading item details...</p></section></main>
+<p class="version">GCECC-IAS v1.0.0</p><script src="../shared/store.js"></script><script src="../shared/api.js"></script><script src="../shared/global_logic.js"></script>
+<script>
+(async function(){
+  if(!window.GCECCApi.getToken()){window.location.replace('../loginPage/loginPage.html');return;}
+  var id=new URLSearchParams(window.location.search).get('id');
+  var wrap=document.getElementById('details-wrap');
+  if(!id){wrap.innerHTML='<p>Missing item id.</p>';return;}
+  try{
+    var item=await window.GCECCApi.request('/inventory/'+id);
+    var currentStock = item.currentStock != null ? item.currentStock : item.quantity;
+    wrap.innerHTML='<p><strong>Name:</strong> '+item.name+'</p><p><strong>Category:</strong> '+item.category+'</p><p><strong>Description:</strong> '+(item.description||'-')+'</p><p><strong>Current Stock:</strong> <span id="qty-val">'+currentStock+'</span></p><p class="helper-text">Suggested restock for this month: 30-50 items.</p><div class="config-grid two"><label>Update Stock<input id="updateQty" class="text-input" type="number" value="'+currentStock+'"></label><label>Add Stocks<input id="addQty" class="text-input" type="number" value="0"></label></div><div class="action-row" style="margin-top:10px;"><button class="action-btn green" id="updateBtn" type="button">Update Stock</button><button class="action-btn gray" id="restockBtn" type="button">Restock</button></div>';
+    document.getElementById('updateBtn').addEventListener('click',async function(){
+      try{var q=parseInt(document.getElementById('updateQty').value,10)||0;var updated=await window.GCECCApi.request('/inventory/'+id,{method:'PATCH',body:JSON.stringify({quantity:q,currentStock:q})});document.getElementById('qty-val').textContent=(updated.currentStock != null ? updated.currentStock : updated.quantity);}
+      catch(err){if(window.showCustomAlert){window.showCustomAlert(err.message||'Failed to update quantity',{title:'Item Details',confirmText:'OK',tone:'danger'});}}
+    });
+    document.getElementById('restockBtn').addEventListener('click',async function(){
+      try{var add=parseInt(document.getElementById('addQty').value,10)||0;var updated=await window.GCECCApi.request('/inventory/'+id+'/restock',{method:'POST',body:JSON.stringify({amount:add})});var nextStock=(updated.currentStock != null ? updated.currentStock : updated.quantity);document.getElementById('qty-val').textContent=nextStock;document.getElementById('updateQty').value=nextStock;document.getElementById('addQty').value='0';}
+      catch(err){if(window.showCustomAlert){window.showCustomAlert(err.message||'Failed to restock item',{title:'Item Details',confirmText:'OK',tone:'danger'});}}
+    });
+  }catch(err){wrap.innerHTML='<p>'+(err.message||'Failed to load item details')+'</p>';}
+})();
+</script>
+</body></html>

@@ -1,0 +1,24 @@
+{
+  "short_name": "GCECC-IAS",
+  "name": "GCECC Student Inventory and Appointment System",
+  "icons": [
+    {
+      "src": "/loadingPage/pwa-icon-192.svg",
+      "type": "image/svg+xml",
+      "sizes": "192x192",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/loadingPage/pwa-icon-512.svg",
+      "type": "image/svg+xml",
+      "sizes": "512x512",
+      "purpose": "any maskable"
+    }
+  ],
+  "start_url": "/loginPage/loginPage.html",
+  "scope": "/",
+  "background_color": "#ffffff",
+  "theme_color": "#0d6efd",
+  "display": "standalone",
+  "orientation": "portrait"
+}

@@ -1,0 +1,892 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>GCECC-IAS | Appointments</title><link rel="stylesheet" href="../shared/gccasClone.css"><link rel="stylesheet" href="../dashboardPage/dashboardPage.css"><link rel="stylesheet" href="../adminPortal/appointmentsFullView.css"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  .appointments-shell { display: grid; gap: 18px; }
+  .appointments-card { padding: 24px; }
+  .appointments-toolbar { display: flex; flex-wrap: wrap; gap: 10px; }
+  .btn { border: 0; border-radius: 6px; padding: 10px 24px; font: inherit; font-size: 0.95rem; font-weight: 600; cursor: pointer; min-height: 44px; display: inline-flex; align-items: center; justify-content: center; text-decoration: none; transition: transform 150ms ease, box-shadow 150ms ease, background-color 150ms ease; }
+  .btn:active { transform: translateY(1px); }
+  .btn-primary { background: var(--btn-fill); color: #fff; box-shadow: var(--btn-shadow); }
+  .btn-secondary { background: #f0f3f0; color: #274728; border: 1px solid #dfe8df; }
+  .btn-primary:hover { filter: brightness(0.98); }
+  .btn-secondary:hover { background: #e6ebe6; }
+  .status-trigger { border: 0; background: transparent; padding: 0; }
+  .reschedule-modal { position: fixed; inset: 0; z-index: 110; display: flex; align-items: center; justify-content: center; padding: 20px; background: rgba(0,0,0,0.35); backdrop-filter: blur(2px); }
+  .reschedule-modal[hidden] { display: none !important; }
+  .reschedule-modal__backdrop { position: absolute; inset: 0; cursor: pointer; }
+  .reschedule-modal__panel {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: min(100%, 500px);
+    max-width: 500px;
+    background: #fff;
+    border-radius: 16px;
+    border: 1px solid #dfe8df;
+    box-shadow: 0 18px 44px rgba(0,0,0,0.2);
+    padding: 24px;
+    color: #111;
+    max-height: 90vh;
+    overflow-y: auto;
+  }
+  .reschedule-modal__title { margin: 0; color: #1f3b21; font-size: 1.4rem; font-weight: 700; }
+  .reschedule-modal__subtitle { margin: 8px 0 0; color: #5a6e5b; font-size: 0.95rem; }
+  .reschedule-modal__summary { margin-top: 16px; padding: 14px 16px; border-radius: 12px; background: #f7fbf7; border: 1px solid #e2ebe2; display: grid; gap: 10px; }
+  .reschedule-modal__summary-row { display: flex; justify-content: space-between; gap: 16px; }
+  .reschedule-modal__summary-label { color: #657865; font-size: 0.82rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.4px; }
+  .reschedule-modal__summary-value { color: #1f3b21; font-size: 0.95rem; font-weight: 700; text-align: right; }
+  .reschedule-modal__field { display: grid; gap: 8px; margin-top: 14px; }
+  .reschedule-modal__label { color: #1f3b21; font-weight: 600; }
+  .reschedule-modal__calendar { display: grid; gap: 8px; margin-top: 4px; }
+  .reschedule-modal__month { display: flex; align-items: center; justify-content: space-between; gap: 8px; color: #1f3b21; font-weight: 700; }
+  .reschedule-modal__grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; }
+  .reschedule-modal__weekday, .reschedule-modal__day { text-align: center; border-radius: 10px; }
+  .reschedule-modal__weekday { padding: 6px 0; color: #657865; font-size: 0.75rem; font-weight: 600; }
+  .reschedule-modal__day { border: 1px solid #dfe6df; background: #f7fbf7; min-height: 34px; display: grid; place-items: center; cursor: pointer; }
+  .reschedule-modal__day.is-selected { background: var(--brand-green); color: #fff; border-color: var(--brand-green); }
+  .reschedule-modal__day.is-disabled { background: #edf1ed; color: #a0a8a0; cursor: not-allowed; }
+  .reschedule-modal__day.is-full { background: #ffebee; color: #d32f2f; border-color: #ff6f6f; }
+  .reschedule-modal__time-list { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; max-height: 180px; overflow: auto; }
+  .reschedule-modal__time-option { display: flex; justify-content: space-between; gap: 10px; align-items: center; border: 1px solid #dfe6df; border-radius: 12px; padding: 10px 12px; background: #fff; color: #1f3b21; cursor: pointer; }
+  .reschedule-modal__time-option.is-full { opacity: 0.5; background: #f8f9f8; cursor: not-allowed; }
+  .reschedule-modal__time-option.is-selected { border-color: var(--brand-green); box-shadow: 0 0 0 2px rgba(4,149,22,0.12); }
+  .reschedule-modal__calendar-shell,
+  .reschedule-modal__time-shell {
+    border: 1px solid #dfe6df;
+    border-radius: 16px;
+    padding: 16px;
+    background: #fff;
+  }
+  .reschedule-modal__calendar-shell .calendar-header,
+  .reschedule-modal__time-shell .calendar-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 12px;
+  }
+  .reschedule-modal__calendar-shell .calendar-month-label,
+  .reschedule-modal__time-shell .calendar-month-label { font-weight: 700; color: #1f3b21; }
+  .reschedule-modal__calendar-shell .calendar-nav,
+  .reschedule-modal__time-shell .calendar-nav { display: flex; gap: 8px; }
+  .reschedule-modal__calendar-shell .calendar-nav button,
+  .reschedule-modal__time-shell .calendar-nav button {
+    width: 40px;
+    height: 40px;
+    border: 1px solid #dfe6df;
+    border-radius: 10px;
+    background: #f8faf8;
+    color: #1f3b21;
+    cursor: pointer;
+  }
+  .reschedule-modal__grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 5px;
+  }
+  .reschedule-modal__calendar-shell .calendar-layout,
+  .reschedule-modal__calendar-shell .calendar-grid {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: 8px;
+  }
+  .reschedule-modal__time-shell .calendar-grid {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: 8px;
+  }
+      #resCalendarContainer {
+        display: grid;
+        grid-template-columns: repeat(7, 1fr);
+        gap: 5px;
+      }
+  .reschedule-modal__calendar-shell .calendar-day-header,
+  .reschedule-modal__time-shell .calendar-day-header {
+    text-align: center;
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: #657865;
+    padding: 4px 0;
+  }
+  .reschedule-modal__calendar-shell .calendar-day,
+  .reschedule-modal__time-shell .calendar-day {
+    min-height: 42px;
+    border-radius: 10px;
+    border: 1px solid #dfe6df;
+    background: #fff;
+    color: #1f3b21;
+    cursor: pointer;
+  }
+  .reschedule-modal__calendar-shell .calendar-day.inactive,
+  .reschedule-modal__calendar-shell .calendar-day.is-disabled,
+  .reschedule-modal__time-shell .calendar-day.is-disabled {
+    background: #f3f5f3;
+    color: #9ba39b;
+    cursor: not-allowed;
+    border-style: dashed;
+  }
+  .reschedule-modal__calendar-shell .calendar-day.selected,
+  .reschedule-modal__time-shell .calendar-day.selected {
+    border-color: var(--brand-green);
+    box-shadow: 0 0 0 2px rgba(4, 149, 22, 0.12);
+  }
+  .reschedule-modal__calendar-shell .calendar-day.fully-booked,
+  .reschedule-modal__time-shell .calendar-day.fully-booked { opacity: 0.55; }
+  .reschedule-modal__time-shell .time-grid,
+  .reschedule-modal__time-shell .time-slots-grid {
+    display: grid;
+    gap: 8px;
+  }
+  .reschedule-modal__time-shell .time-option,
+  .reschedule-modal__time-shell .time-empty {
+    border: 1px solid #dfe6df;
+    border-radius: 12px;
+    padding: 10px 12px;
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    align-items: center;
+    background: #fff;
+    color: #1f3b21;
+  }
+  .reschedule-modal__time-shell .time-option { cursor: pointer; }
+  .reschedule-modal__time-shell .time-option.is-selected { border-color: var(--brand-green); box-shadow: 0 0 0 2px rgba(4,149,22,0.12); }
+  .reschedule-modal__time-shell .time-empty { background: #f8f9f8; color: #6f6f6f; }
+  .reschedule-modal__actions { display: flex; gap: 12px; margin-top: 18px; }
+  .reschedule-modal__actions .btn { flex: 1; }
+  .reschedule-modal__msg { margin: 10px 0 0; color: #6f6f6f; font-size: .85rem; }
+  .reschedule-success-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 121;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background: rgba(0,0,0,0.35);
+    backdrop-filter: blur(2px);
+  }
+  .reschedule-success-modal[hidden] { display: none !important; }
+  .reschedule-success-modal__backdrop {
+    position: absolute;
+    inset: 0;
+    cursor: pointer;
+  }
+  .reschedule-success-modal__panel {
+    position: relative;
+    width: min(100%, 500px);
+    max-width: 500px;
+    background: #fff;
+    border-radius: 16px;
+    border: 1px solid #dfe8df;
+    box-shadow: 0 18px 44px rgba(0,0,0,0.2);
+    padding: 24px 24px 20px;
+    text-align: center;
+  }
+  .reschedule-success-modal__icon {
+    width: 64px;
+    height: 64px;
+    margin: 0 auto 14px;
+    border-radius: 50%;
+    background: #e8f5e9;
+    color: #049516;
+    display: grid;
+    place-items: center;
+  }
+  .reschedule-success-modal__check { width: 36px; height: 36px; }
+  .reschedule-success-modal__title {
+    margin: 0;
+    color: #1f3b21;
+    font-size: 1.5rem;
+    font-weight: 700;
+  }
+  .reschedule-success-modal__subtitle {
+    margin: 8px 0 0;
+    color: #5a6e5b;
+    font-size: 0.95rem;
+  }
+  .reschedule-success-modal__actions {
+    display: flex;
+    gap: 12px;
+    width: 100%;
+    margin-top: 20px;
+  }
+  .reschedule-success-modal__action { flex: 1; }
+  .appointments-list { display: grid; gap: 16px; }
+  .btn { border: 0; border-radius: 6px; padding: 10px 24px; font: inherit; font-size: 0.95rem; font-weight: 600; cursor: pointer; min-height: 44px; display: inline-flex; align-items: center; justify-content: center; text-decoration: none; transition: transform 150ms ease, box-shadow 150ms ease, background-color 150ms ease; }
+  @media (max-width: 600px) {
+    .appointment-card__actions {
+      flex-direction: column;
+    }
+
+    .appointment-card__actions .btn {
+      width: 100%;
+    }
+  }
+</style>
+</head>
+<body data-student-page="true">
+<header class="dashboard-header"><nav class="top-nav"><button type="button" class="nav-logo-button"><img class="nav-logo" src="../loadingPage/gc_Logo.png" alt="Gordon College logo"></button><ul class="nav-menu"><li><a class="nav-item" href="../dashboardPage/dashboardPage.html"><svg viewBox="0 0 24 24" class="nav-icon" aria-hidden="true"><path d="M3 10.4L12 3l9 7.4V21a1 1 0 0 1-1 1h-5v-7h-6v7H4a1 1 0 0 1-1-1V10.4z" fill="currentColor"></path></svg><span class="nav-label">Dashboard</span></a></li><li><a class="nav-item" href="placeOrder.html"><svg viewBox="0 0 24 24" class="nav-icon" aria-hidden="true"><path d="M7 4V3a1 1 0 0 1 2 0v1h6V3a1 1 0 0 1 2 0v1h4a1 1 0 0 1 1 1v2H2V5a1 1 0 0 1 1-1h4zm-1 4h14l-1 10a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2l-1-10zm6 3a1 1 0 1 0-2 0v4a1 1 0 1 0 2 0V9zm4 0a1 1 0 1 0-2 0v4a1 1 0 1 0 2 0V9z" fill="currentColor"></path></svg><span class="nav-label">Order</span></a></li><li><a class="nav-item is-active" href="myAppointments.html"><svg viewBox="0 0 24 24" class="nav-icon" aria-hidden="true"><path d="M7 2h2v2h6V2h2v2h2a2 2 0 0 1 2 2v13a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3V6a2 2 0 0 1 2-2h2V2zm11 8H6v9h12v-9zm-8 2h4v2h-4v-2zm0 3h6v2h-6v-2z" fill="currentColor"></path></svg><span class="nav-label">Appointments</span></a></li><li><a class="nav-item" data-logout href="#"><svg viewBox="0 0 24 24" class="nav-icon" aria-hidden="true"><path d="M10 3h8a2 2 0 0 1 2 2v5h-2V5h-8v14h8v-5h2v5a2 2 0 0 1-2 2h-8a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zm-5 8h9.2l-2.6-2.6L13 7l5 5-5 5-1.4-1.4 2.6-2.6H5v-2z" fill="currentColor"></path></svg><span class="nav-label">Logout</span></a></li></ul></nav></header>
+<main class="dashboard-content appointments-shell" data-status-root>
+<header class="gccas-page-header"><h1 class="gccas-page-header__title">Appointments</h1><p class="gccas-page-header__subtitle">Track your pending, complete, and not complete requests.</p></header>
+<section class="appointment-card appointments-card"><div class="appointments-controls"><div class="filter-toggle-container" role="tablist" aria-label="Appointment filters"><button class="filter-pill is-active" type="button" role="tab" aria-selected="true" data-filter="All">All</button><button class="filter-pill" type="button" role="tab" aria-selected="false" data-filter="Pending">Pending</button><button class="filter-pill" type="button" role="tab" aria-selected="false" data-filter="Complete">Completed</button><button class="filter-pill" type="button" role="tab" aria-selected="false" data-filter="Not Complete">Cancelled</button></div></div></section>
+<section id="appointments-list" class="appointments-list"></section>
+</main>
+<!-- Global confirmation modal overlay + dialog -->
+<div class="modal-overlay" id="globalModalOverlay" aria-hidden="true"></div>
+<div class="confirmation-modal" id="globalConfirmationModal" aria-hidden="true">
+  <h2 class="confirmation-modal__title">Confirm</h2>
+  <p class="confirmation-modal__message">Are you sure?</p>
+  <div class="confirmation-modal__actions">
+    <button type="button" class="btn-cancel">Cancel</button>
+    <button type="button" class="btn-confirm">Confirm</button>
+  </div>
+</div>
+
+<script src="../shared/store.js"></script><script src="../shared/api.js"></script><script src="../shared/global_logic.js"></script>
+<script>
+console.log("Page Script Started");
+(async function(){
+  if(!window.GCECCApi.getToken()){window.location.replace('../loginPage/loginPage.html');return;}
+  var body=document.getElementById('appointments-list');
+  var tabs=Array.from(document.querySelectorAll('[data-filter]'));
+  var filter='All';
+  var all=[];
+  var state={
+    appointments:[],
+    timeSlots:[],
+    timeConfig:null,
+    capacity:{},
+    selectedDate:'',
+    selectedTime:'',
+    calendarMonth:new Date(),
+    currentAppointmentId:null
+  };
+  var resSelectedDate='';
+  var resSelectedTime='';
+  var resCalendarMonth=new Date();
+
+  function normalizeStatus(status){
+    var value=String(status||'Pending').trim().toLowerCase();
+    if(value==='pending' || value==='approved' || value==='confirmed') return 'Pending';
+    if(value==='complete' || value==='completed') return 'Complete';
+    if(value==='not complete' || value==='notcomplete' || value==='not-complete' || value==='cancelled' || value==='canceled' || value==='declined') return 'Not Complete';
+    return 'Pending';
+  }
+
+  // Escape HTML utility (used in this script)
+  function escapeHTML(str){
+    return String(str || '').replace(/[&<>"']/g, function(m){ return ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":"&#39;"})[m]; });
+  }
+  // alias for existing code expecting escapeHtml
+  var escapeHtml = escapeHTML;
+
+  function statusClass(s){
+    var value=normalizeStatus(s);
+    if(value==='Complete')return 'status-instock';
+    if(value==='Not Complete')return 'status-lowstock';
+    return 'status-pending';
+  }
+  function statusToneClass(s){
+    var value=normalizeStatus(s);
+    if(value==='Complete')return 'tone-success';
+    if(value==='Not Complete')return 'tone-danger';
+    return 'tone-warning';
+  }
+  function label(s){return normalizeStatus(s);}
+
+  function formatTimeDisplay(timeStr){
+    var value = String(timeStr || '').trim();
+    if (!value) return '-';
+    return value.replace(/12:00\s*AM/gi, '11:59 PM');
+  }
+
+  function collectSpecLevelsFromItems(items){
+    if(!Array.isArray(items) || !items.length) return '-';
+    return items.map(function(it){
+      if(it.selectedSpecs && typeof it.selectedSpecs === 'object'){
+        var parts = Object.keys(it.selectedSpecs).map(function(k){
+          var value = it.selectedSpecs[k];
+          return value ? (k + ': ' + value) : '';
+        }).filter(Boolean);
+        return (it.itemName || 'Item') + ' - ' + (parts.length ? parts.join(' - ') : 'No specifications');
+      }
+      return (it.itemName || 'Item') + ' (Qty: '+(it.quantity||1)+')';
+    }).join('<br>');
+  }
+
+  function row(a){
+    var specsHtml = collectSpecLevelsFromItems(a.items || []);
+    var firstItemName = a.items && a.items[0] ? a.items[0].itemName : (a.itemSummary || 'Appointment');
+    return '<article class="appointment-card" data-date="'+escapeHtml(a.date)+'" data-time="'+escapeHtml(formatTimeDisplay(a.timeRange))+'">'
+      + '<header class="appointment-card__header"><div><h3 class="appointment-card__title">'+escapeHtml(firstItemName)+'</h3><p class="appointment-card__subline">Order ID: '+escapeHtml(a.orderId||'-')+'</p></div><span class="appointment-card__status '+statusToneClass(a.status)+'">'+label(a.status)+'</span></header>'
+      + '<div class="appointment-card__body">'
+      + '<div class="appointment-card__field"><span class="appointment-card__label">Date</span><span class="appointment-card__value">'+escapeHtml(formatDate(new Date(a.date+'T00:00:00')))+'</span></div>'
+      + '<div class="appointment-card__field"><span class="appointment-card__label">Time Slot</span><span class="appointment-card__value">'+escapeHtml(formatTimeDisplay(a.timeRange))+'</span></div>'
+      + '<div class="appointment-card__field"><span class="appointment-card__label">Items</span><div class="appointment-card__value appointment-card__specs">'+specsHtml+'</div></div>'
+      + '</div>'
+      + '<div class="appointment-card__actions">'
+      + '<button class="btn btn-danger" data-cancel-appt data-id="'+escapeHtml(a._id)+'">Cancel Appointment</button>'
+      + '<button class="btn btn-primary" data-open-reschedule data-id="'+escapeHtml(a._id)+'">Reschedule</button>'
+      + '</div>'
+      + '</article>';
+  }
+
+  function render(){
+    var rows=all.filter(function(a){return filter==='All'?true:normalizeStatus(a.status)===filter;});
+    body.innerHTML=rows.map(row).join('')||'<article class="appointment-card"><div class="appointment-card__body"><div class="appointment-card__field"><span class="appointment-card__label">Status</span><span class="appointment-card__value">No appointments found.</span></div></div></article>';
+  }
+
+  async function load(){
+    try{all=await window.GCECCApi.request('/appointments');render();}
+    catch(err){body.innerHTML='<article class="appointment-card"><div class="appointment-card__body"><div class="appointment-card__field"><span class="appointment-card__label">Error</span><span class="appointment-card__value">'+escapeHtml(err.message||'Failed to load appointments')+'</span></div></div></article>';}
+  }
+
+  tabs.forEach(function(t){
+    t.addEventListener('click',function(){
+      tabs.forEach(function(x){
+        x.classList.remove('is-active');
+        x.setAttribute('aria-selected','false');
+      });
+      t.classList.add('is-active');
+      t.setAttribute('aria-selected','true');
+      filter=t.getAttribute('data-filter') || 'All';
+      render();
+    });
+  });
+
+  var rescheduleModal=document.createElement('div');
+  rescheduleModal.className='reschedule-modal';
+  rescheduleModal.hidden=true;
+  rescheduleModal.innerHTML='\n    <div class="reschedule-modal__backdrop" data-close-reschedule-modal></div>\n    <div class="reschedule-modal__panel" role="dialog" aria-modal="true" aria-labelledby="rescheduleModalTitle">\n      <h2 class="reschedule-modal__title" id="rescheduleModalTitle">Reschedule Appointment</h2>\n      <p class="reschedule-modal__subtitle">Choose a new appointment date and time from the live schedule.</p>\n      <div class="reschedule-modal__summary">\n        <div class="reschedule-modal__summary-row"><span class="reschedule-modal__summary-label">Order ID</span><span class="reschedule-modal__summary-value" id="rescheduleOrderId">-</span></div>\n        <div class="reschedule-modal__summary-row"><span class="reschedule-modal__summary-label">Current Date</span><span class="reschedule-modal__summary-value" id="rescheduleCurrentDate">-</span></div>\n        <div class="reschedule-modal__summary-row"><span class="reschedule-modal__summary-label">Current Time</span><span class="reschedule-modal__summary-value" id="rescheduleCurrentTime">-</span></div>\n      </div>\n      <input id="newDateInput" type="hidden">\n      <input id="newTimeInput" type="hidden">\n      <div class="reschedule-modal__field">\n        <label class="reschedule-modal__label">Select Date</label>\n        <div class="reschedule-modal__calendar-shell">\n          <div class="calendar-header">\n            <span class="calendar-month-label" id="resMonthLabel"></span>\n            <div class="calendar-nav"><button type="button" id="resPrevMonth">‹</button><button type="button" id="resNextMonth">›</button></div>\n          </div>\n          <div id="resCalendarContainer" class="calendar-layout"></div>\n        </div>\n      </div>\n      <div class="reschedule-modal__field">\n        <label class="reschedule-modal__label">Select Time Slot</label>\n        <div class="reschedule-modal__time-shell">\n          <div id="resTimeGrid" class="time-slots-grid"></div>\n        </div>\n      </div>\n      <div class="reschedule-modal__actions">\n        <button type="button" class="btn btn-secondary" id="resCancelBtn">Cancel</button>\n        <button type="button" class="btn btn-primary" id="resConfirmBtn">Reschedule</button>\n      </div>\n      <p class="reschedule-modal__msg" id="rescheduleMsg"></p>\n    </div>';
+  document.body.appendChild(rescheduleModal);
+
+  var rescheduleSuccessModal = document.createElement('div');
+  rescheduleSuccessModal.className = 'reschedule-success-modal';
+  rescheduleSuccessModal.hidden = true;
+  rescheduleSuccessModal.innerHTML = ''
+    + '<div class="reschedule-success-modal__backdrop" data-close-reschedule-success-modal></div>'
+    + '<div class="reschedule-success-modal__panel" role="dialog" aria-modal="true" aria-labelledby="rescheduleSuccessTitle">'
+    +   '<div class="reschedule-success-modal__icon" aria-hidden="true">'
+    +     '<svg viewBox="0 0 24 24" class="reschedule-success-modal__check" focusable="false">'
+    +       '<path d="M12 2a10 10 0 1 0 10 10A10.01 10.01 0 0 0 12 2zm-1.1 14.2-3.9-3.9 1.4-1.4 2.5 2.5 5.7-5.7 1.4 1.4z" fill="currentColor"></path>'
+    +     '</svg>'
+    +   '</div>'
+    +   '<h2 class="reschedule-success-modal__title" id="rescheduleSuccessTitle">Reschedule Success</h2>'
+    +   '<p class="reschedule-success-modal__subtitle">Your appointment has been updated successfully.</p>'
+    +   '<div class="reschedule-success-modal__actions">'
+    +     '<button type="button" class="btn btn-primary reschedule-success-modal__action" id="rescheduleSuccessDoneBtn">Done</button>'
+    +   '</div>'
+    + '</div>';
+  document.body.appendChild(rescheduleSuccessModal);
+
+  // If the modal HTML still contains a placeholder div for time grid, replace it with the dropdown control
+  (function(){
+    try{
+      var placeholder = document.getElementById('resTimeGrid');
+      if(placeholder && placeholder.parentNode){
+        var sel = document.createElement('select');
+        sel.id = 'resTimeDropdown';
+        sel.className = 'btn btn-secondary';
+        sel.style.width = '100%';
+        sel.style.border = '1px solid #dfe6df';
+        sel.style.appearance = 'auto';
+        sel.innerHTML = '<option value="">Select a date first</option>';
+        placeholder.parentNode.replaceChild(sel, placeholder);
+      }
+    }catch(e){/* fail silently */}
+  })();
+
+  // Confirmation modal (Yes/No) used for cancel/reschedule confirmations
+  var confirmModal = document.createElement('div');
+  confirmModal.className = 'reschedule-modal';
+  confirmModal.hidden = true;
+  confirmModal.innerHTML = '\n    <div class="reschedule-modal__backdrop" data-close-confirm-modal></div>\n    <div class="reschedule-modal__panel" role="dialog" aria-modal="true" aria-labelledby="confirmModalTitle">\n      <h2 class="reschedule-modal__title" id="confirmModalTitle">Confirm</h2>\n      <p class="reschedule-modal__subtitle" id="confirmModalMessage">Are you sure?</p>\n      <div class="reschedule-modal__actions">\n        <button type="button" class="btn btn-secondary" id="confirmNoBtn">No</button>\n        <button type="button" class="btn btn-primary" id="confirmYesBtn">Yes</button>\n      </div>\n    </div>';
+  document.body.appendChild(confirmModal);
+
+  function showConfirm(message, onYes){
+    confirmModal.hidden = false;
+    document.getElementById('confirmModalMessage').textContent = String(message || 'Are you sure?');
+    confirmModal._onYes = onYes;
+  }
+  function closeConfirm(){
+    confirmModal.hidden = true;
+    confirmModal._onYes = null;
+  }
+  confirmModal.addEventListener('click', function(e){ if(e.target===confirmModal || e.target.hasAttribute('data-close-confirm-modal')) closeConfirm(); });
+  document.getElementById('confirmNoBtn').addEventListener('click', closeConfirm);
+  document.getElementById('confirmYesBtn').addEventListener('click', function(){ var cb = confirmModal._onYes; closeConfirm(); if(typeof cb === 'function') cb(); });
+
+  function timeStringToMinutes(timeStr){
+    if(!timeStr) return 0;
+    var parts=String(timeStr).trim().match(/(\d+):(\d+)\s*(am|pm)?/i);
+    if(!parts) return 0;
+    var hours=parseInt(parts[1],10);
+    var minutes=parseInt(parts[2],10);
+    var meridiem=parts[3]?String(parts[3]).toLowerCase():'';
+    if(meridiem==='pm' && hours!==12) hours+=12;
+    if(meridiem==='am' && hours===12) hours=0;
+    return hours*60+minutes;
+  }
+
+  function minutesToTimeString(minutes){
+    var hours=Math.floor(minutes/60);
+    var mins=minutes%60;
+    // Normalize hours to 0-23 range for midnight wrap-around
+    hours=hours%24;
+    var meridiem=hours>=12?'pm':'am';
+    var displayHours=hours===0?12:(hours>12?hours-12:hours);
+    return displayHours+':'+(mins<10?'0'+mins:mins)+' '+meridiem;
+  }
+
+  function dateKey(date){
+    var y=date.getFullYear();
+    var m=String(date.getMonth()+1).padStart(2,'0');
+    var d=String(date.getDate()).padStart(2,'0');
+    return y+'-'+m+'-'+d;
+  }
+
+  function formatDate(date){
+    return date.toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric',year:'numeric'});
+  }
+
+  function getSlotCapacity(slotLabel){
+    var config = state.timeConfig || {};
+    var capacityMap = config.capacity && typeof config.capacity === 'object' ? config.capacity : null;
+    var fallback = Number(config.maxCapacity || 1);
+    if (!fallback || fallback < 1) fallback = 1;
+    if (capacityMap && Number(capacityMap[slotLabel]) > 0) return Number(capacityMap[slotLabel]);
+    return fallback > 0 ? fallback : 1;
+  }
+
+  function isDayEnabled(dateObj){
+    if (!state.timeConfig) return true;
+    var names = ['sundayEnabled','mondayEnabled','tuesdayEnabled','wednesdayEnabled','thursdayEnabled','fridayEnabled','saturdayEnabled'];
+    var prop = names[dateObj.getDay()];
+    if (Object.prototype.hasOwnProperty.call(state.timeConfig, prop)) {
+      return state.timeConfig[prop] !== false;
+    }
+    return true;
+  }
+
+  function getDaysInMonth(date) {
+    return new Date(date.getFullYear(), date.getMonth() + 1, 0).getDate();
+  }
+
+  function isCountableAppointment(appt) {
+    return !!appt && String(appt.status || '').trim() !== 'Not Complete';
+  }
+
+  async function loadAppointmentsAndTimeSlots(){
+    try{
+      var appts = await window.GCECCApi.request('/appointments');
+      state.appointments = Array.isArray(appts) ? appts : [];
+
+      var config = await window.GCECCApi.request('/time-config');
+      if(config){
+        state.timeConfig = config;
+        state.capacity = config.capacity || {};
+      }
+    }catch(err){
+      console.warn('Failed to load appointments/time slots:', err);
+    }
+  }
+
+  async function loadResAppointmentsAndSlots(){
+    return loadAppointmentsAndTimeSlots();
+  }
+
+  function generateTimeSlots(dateStr){
+    if(!state.timeConfig) return [];
+
+    var startMin = timeStringToMinutes(state.timeConfig.workStart);
+    console.log("DEBUG START:", startMin);
+
+    var days = ['sundayEnabled','mondayEnabled','tuesdayEnabled','wednesdayEnabled','thursdayEnabled','fridayEnabled','saturdayEnabled'];
+    if(dateStr){
+      var localDate = new Date(String(dateStr).replace(/-/g, '/'));
+      if(isNaN(localDate.getTime())) return [];
+      var dayName = days[localDate.getDay()];
+      var dayEnabledValue = state.timeConfig[dayName];
+      if((dayEnabledValue === false) || (String(dayEnabledValue).toLowerCase() === 'false')) return [];
+    }
+
+    var config = state.timeConfig;
+    var endMin = timeStringToMinutes(config.workEnd);
+    if (!Number.isFinite(startMin) || !Number.isFinite(endMin)) return [];
+    if (startMin >= endMin) return [];
+
+    var interval = Number(config.slotMinutes || 30);
+    if (!Number.isFinite(interval) || interval <= 0) interval = 30;
+
+    var breakStart = config.breakStart ? timeStringToMinutes(config.breakStart) : null;
+    var breakEnd = config.breakEnd ? timeStringToMinutes(config.breakEnd) : null;
+
+    var slots = [];
+    // Start exactly at admin-configured workStart and iterate by interval up to workEnd
+    for (var t = startMin; t < endMin; t += interval) {
+      var startStr = minutesToTimeString(t);
+      var nextTime = t + interval;
+      var isWithinBreak = breakStart !== null && breakEnd !== null && t >= breakStart && t < breakEnd;
+
+      if (isWithinBreak) continue;
+
+      var endStr = nextTime >= 1440 ? '11:59 PM' : minutesToTimeString(nextTime);
+      var slotLabel = startStr + ' - ' + endStr;
+      slots.push(slotLabel);
+    }
+
+    state.timeSlots = slots;
+    return slots;
+  }
+
+  async function openRescheduleModal(appt){
+    rescheduleModal.hidden=false;
+    rescheduleModal.setAttribute('aria-hidden','false');
+    rescheduleModal.dataset.apptId=appt._id;
+    rescheduleModal.dataset.originalDate=appt.date;
+    rescheduleModal.dataset.originalTime=appt.timeRange;
+    state.currentAppointmentId = appt._id;
+    resSelectedDate='';
+    resSelectedTime='';
+    var now = new Date();
+    state.calendarMonth=new Date(now.getFullYear(), now.getMonth(), 1);
+    resCalendarMonth=state.calendarMonth;
+    state.selectedDate='';
+    state.selectedTime='';
+    document.getElementById('newDateInput').value='';
+    document.getElementById('newTimeInput').value='';
+    document.getElementById('rescheduleOrderId').textContent=appt.orderId;
+    document.getElementById('rescheduleCurrentDate').textContent=appt.date;
+    document.getElementById('rescheduleCurrentTime').textContent=formatTimeDisplay(appt.timeRange);
+    document.getElementById('rescheduleMsg').textContent='';
+    await loadResAppointmentsAndSlots();
+    renderResCalendar();
+    renderResTimeSlots();
+  }
+
+  function renderResCalendar(){
+    var calendarGrid=document.getElementById('resCalendarContainer');
+    var monthLabel=document.getElementById('resMonthLabel');
+    if(!calendarGrid || !monthLabel) return;
+
+    var month = resCalendarMonth || state.calendarMonth || new Date();
+    var firstDay = new Date(month.getFullYear(), month.getMonth(), 1).getDay();
+    var daysInMonth = getDaysInMonth(month);
+    var daysInPrevMonth = getDaysInMonth(new Date(month.getFullYear(), month.getMonth() - 1));
+    var today = new Date();
+    today.setHours(0,0,0,0);
+
+    monthLabel.textContent = month.toLocaleDateString('en-US', { month: 'long', year: 'numeric' });
+    calendarGrid.innerHTML = '';
+
+    ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].forEach(function(day){
+      var span = document.createElement('div');
+      span.className = 'calendar-day-header';
+      span.textContent = day;
+      calendarGrid.appendChild(span);
+    });
+
+    for (var i = firstDay - 1; i >= 0; i--) {
+      var prev = document.createElement('div');
+      prev.className = 'calendar-day inactive';
+      prev.textContent = String(daysInPrevMonth - i);
+      calendarGrid.appendChild(prev);
+    }
+
+    var apptCountByDate = {};
+    state.appointments.forEach(function(appt){
+      if(appt.date && isCountableAppointment(appt) && String(appt._id || '') !== String(state.currentAppointmentId || '')) {
+        apptCountByDate[appt.date] = (apptCountByDate[appt.date] || 0) + 1;
+      }
+    });
+
+    var totalCapacity = 0;
+    Object.keys(state.capacity || {}).forEach(function(slot){ totalCapacity += (state.capacity[slot] || 10); });
+
+    for (var d = 1; d <= daysInMonth; d++) {
+      (function(day){
+        var dateObj = new Date(month.getFullYear(), month.getMonth(), day, 0, 0, 0, 0);
+        dateObj.setHours(0,0,0,0);
+        var dateStr = dateKey(dateObj);
+        var isSelected = resSelectedDate === dateStr;
+        var isPast = dateObj < today;
+        var isDayAllowed = isDayEnabled(dateObj);
+        var apptCount = apptCountByDate[dateStr] || 0;
+        var isFullyBooked = totalCapacity > 0 && apptCount >= totalCapacity;
+
+        var cell = document.createElement('button');
+        cell.type = 'button';
+        cell.className = 'calendar-day' + (isSelected ? ' selected' : '') + ((isPast || !isDayAllowed) ? ' is-disabled' : '') + (isFullyBooked ? ' fully-booked' : '');
+        cell.textContent = String(day) + (isFullyBooked ? '*' : '');
+        cell.disabled = isPast || isFullyBooked || !isDayAllowed;
+        cell.title = isFullyBooked ? 'Fully Booked' : (!isDayAllowed ? 'Bookings are disabled on this day' : '');
+        cell.addEventListener('click', function(){
+          resSelectedDate = dateStr;
+          resSelectedTime = '';
+          state.selectedDate = dateStr;
+          state.selectedTime = '';
+          document.getElementById('newDateInput').value = dateStr;
+          document.getElementById('newTimeInput').value = '';
+          renderResCalendar();
+          renderResTimeSlots();
+        });
+        calendarGrid.appendChild(cell);
+      })(d);
+    }
+
+    for (var j = 1; j <= (42 - firstDay - daysInMonth); j++) {
+      var next = document.createElement('div');
+      next.className = 'calendar-day inactive';
+      next.textContent = String(j);
+      calendarGrid.appendChild(next);
+    }
+
+    document.getElementById('newDateInput').value = resSelectedDate || state.selectedDate || '';
+
+    // Attach prev/next handlers here so they always update the reschedule month state
+    var prevBtn = document.getElementById('resPrevMonth');
+    var nextBtn = document.getElementById('resNextMonth');
+    if (prevBtn) {
+      prevBtn.onclick = function () {
+        state.calendarMonth = new Date(state.calendarMonth.getFullYear(), state.calendarMonth.getMonth() - 1, 1);
+        resCalendarMonth = state.calendarMonth;
+        renderResCalendar();
+      };
+    }
+    if (nextBtn) {
+      nextBtn.onclick = function () {
+        state.calendarMonth = new Date(state.calendarMonth.getFullYear(), state.calendarMonth.getMonth() + 1, 1);
+        resCalendarMonth = state.calendarMonth;
+        renderResCalendar();
+      };
+    }
+  }
+
+  function renderCalendar(){
+    return renderResCalendar();
+  }
+
+  function closeRescheduleModal(){
+    rescheduleModal.hidden=true;
+    rescheduleModal.setAttribute('aria-hidden','true');
+  }
+
+  function showRescheduleSuccessModal(){
+    rescheduleSuccessModal.hidden = false;
+    rescheduleSuccessModal.setAttribute('aria-hidden', 'false');
+  }
+
+  function closeRescheduleSuccessModal(){
+    rescheduleSuccessModal.hidden = true;
+    rescheduleSuccessModal.setAttribute('aria-hidden', 'true');
+  }
+
+  function renderResTimeSlots(){
+    var dropdown = document.getElementById('resTimeDropdown');
+    if(!dropdown) return;
+
+    if(!resSelectedDate){
+      dropdown.innerHTML = '<option value="">Select a date first</option>';
+      dropdown.disabled = true;
+      return;
+    }
+
+    var selectedDateObj = new Date(resSelectedDate + 'T00:00:00');
+    if(!isDayEnabled(selectedDateObj)){
+      dropdown.innerHTML = '<option value="">Bookings are not available on this day</option>';
+      dropdown.disabled = true;
+      return;
+    }
+
+    var config = state.timeConfig || {};
+    var slots = generateTimeSlots(resSelectedDate);
+    var now = new Date();
+    var today = new Date();
+    today.setHours(0,0,0,0);
+    var isToday = selectedDateObj.getTime() === today.getTime();
+    var currentTimeInMinutes = now.getHours() * 60 + now.getMinutes();
+
+    var counts = {};
+    state.appointments.forEach(function(appt){
+      if(appt.date === resSelectedDate && appt.timeRange && isCountableAppointment(appt) && String(appt._id || '') !== String(state.currentAppointmentId || '')){
+        counts[appt.timeRange] = (counts[appt.timeRange] || 0) + 1;
+      }
+    });
+
+    // Build dropdown
+    dropdown.innerHTML = '<option value="">-- Choose a Time --</option>';
+    slots.forEach(function(slotLabel){
+      var count = counts[slotLabel] || 0;
+      var capacity = getSlotCapacity(slotLabel);
+      var slotStartTime = slotLabel.split(' - ')[0];
+      var slotStartMinutes = timeStringToMinutes(slotStartTime);
+      var isFull = count >= capacity;
+      // Temporarily show all configured slots, including past slots, to verify midnight output.
+      if (isFull) return;
+
+      var opt = document.createElement('option');
+      opt.value = slotLabel;
+      opt.textContent = slotLabel + ' (' + count + ' booked)';
+      if(resSelectedTime === slotLabel) opt.selected = true;
+      dropdown.appendChild(opt);
+    });
+
+    if(dropdown.options.length <= 1){
+      dropdown.innerHTML = '<option value="">No slots available</option>';
+      dropdown.disabled = true;
+    } else {
+      dropdown.disabled = false;
+    }
+
+    dropdown.onchange = function(){
+      var val = String(this.value || '').trim();
+      resSelectedTime = val;
+      state.selectedTime = val;
+      document.getElementById('newTimeInput').value = val;
+    };
+  }
+
+  function renderTimeSlots(){
+    return renderResTimeSlots();
+  }
+
+  async function refreshAppointments(){
+    try{all=await window.GCECCApi.request('/appointments');render();}
+    catch(err){body.innerHTML='<tr><td colspan="6">'+(err.message||'Failed to load appointments')+'</td></tr>';}
+  }
+
+  document.querySelector('[data-status-root]').addEventListener('click',async function(e){
+    var statusBtn=e.target.closest('.status-option[data-id]');
+    if(statusBtn){
+      var nextStatus=statusBtn.getAttribute('data-status');
+      var appt=all.find(function(x){return String(x._id)===String(statusBtn.getAttribute('data-id'));})||{};
+      if(normalizeStatus(appt.status)===nextStatus) return;
+      e.preventDefault();
+      if(window.showModal){
+        var statusRoot=document.querySelector('[data-status-root]');
+        if(statusRoot){
+          var menu=statusBtn.closest('.status-menu');
+          if(menu) menu.classList.remove('is-open');
+        }
+        window.showModal({
+          title:nextStatus+' Appointment?',
+          confirmText:'Confirm',
+          cancelText:'Cancel',
+          tone:nextStatus==='Not Complete' ? 'danger' : 'success',
+          onConfirm:function(){
+            (async function(){
+              try{await window.GCECCApi.request('/appointments/'+statusBtn.getAttribute('data-id')+'/status',{method:'PATCH',body:JSON.stringify({status:nextStatus})});await load();}
+              catch(err){if(window.showCustomAlert){window.showCustomAlert(err.message||'Failed to update status',{title:'Appointments',confirmText:'OK',tone:'danger'});}}
+            })();
+          }
+        });
+      }
+      return;
+    }
+    var resBtn=e.target.closest('[data-open-reschedule]');
+    if(resBtn){
+      e.preventDefault();
+      var appt=all.find(function(x){return String(x._id)===String(resBtn.getAttribute('data-id'));});
+      if(appt) openRescheduleModal(appt);
+      return;
+    }
+    var cancel=e.target.closest('[data-not-complete-id]');
+    if(cancel){
+      e.preventDefault();
+      if(window.showModal){
+        var statusRoot=document.querySelector('[data-status-root]');
+        if(statusRoot){
+          var menu=cancel.closest('.status-menu');
+          if(menu) menu.classList.remove('is-open');
+        }
+        window.showModal({
+          title:'Not Complete Appointment?',
+          confirmText:'Confirm',
+          cancelText:'Cancel',
+          tone:'danger',
+          onConfirm:function(){
+            (async function(){
+              try{await window.GCECCApi.request('/appointments/'+cancel.getAttribute('data-not-complete-id')+'/status',{method:'PATCH',body:JSON.stringify({status:'Not Complete'})});await load();}
+              catch(err){if(window.showCustomAlert){window.showCustomAlert(err.message||'Failed to update status',{title:'Appointments',confirmText:'OK',tone:'danger'});}}
+            })();
+          }
+        });
+      }
+    }
+  });
+
+  rescheduleModal.addEventListener('click', function(e){
+    if(e.target===rescheduleModal || e.target.hasAttribute('data-close-reschedule-modal')) closeRescheduleModal();
+  });
+
+  rescheduleSuccessModal.addEventListener('click', function(e){
+    if(e.target===rescheduleSuccessModal || e.target.hasAttribute('data-close-reschedule-success-modal')) closeRescheduleSuccessModal();
+  });
+
+  document.getElementById('resCancelBtn').addEventListener('click', closeRescheduleModal);
+  document.getElementById('rescheduleSuccessDoneBtn').addEventListener('click', async function(){
+    closeRescheduleSuccessModal();
+    try {
+      await load();
+    } catch (err) {
+      window.location.reload();
+    }
+  });
+  // Month navigation handlers are attached inside renderResCalendar()
+  // Ensure reschedule buttons open modal (delegated)
+  document.body.addEventListener('click', function(e){
+    var btn = e.target.closest('[data-open-reschedule]');
+    if(!btn) return;
+    e.preventDefault();
+    var apptId = btn.getAttribute('data-id');
+    var appt = all.find(function(x){return String(x._id)===String(apptId);});
+    if(appt) openRescheduleModal(appt);
+  });
+
+  // Cancel appointment handler (delegated) with confirmation
+  document.body.addEventListener('click', function(e){
+    var btn = e.target.closest('[data-cancel-appt]');
+    if(!btn) return;
+    e.preventDefault();
+    var apptId = btn.getAttribute('data-id');
+    // Show custom Yes/No confirmation modal
+    showConfirm('Cancel appointment?', async function(){
+      try{
+        await window.GCECCApi.request('/appointments/'+apptId,{method:'DELETE'});
+        var card = btn.closest('.appointment-card');
+        if(card) card.remove();
+        all = all.filter(function(appt){ return String(appt._id) !== String(apptId); });
+            if(!body.querySelector('.appointment-card')){
+              body.innerHTML='<article class="appointment-card"><div class="appointment-card__body"><div class="appointment-card__field"><span class="appointment-card__label">Status</span><span class="appointment-card__value">No appointments found.</span></div></div></article>';
+            }
+        // Show success message confirming items returned to inventory
+        if(window.showCustomAlert) window.showCustomAlert('Appointment cancelled. Items have been returned to inventory.',{title:'Success',confirmText:'OK',tone:'success'});
+      }catch(err){
+        if(window.showCustomAlert) window.showCustomAlert(err.message||'Failed to cancel',{title:'Appointments',confirmText:'OK',tone:'danger'});
+      }
+    });
+  });
+  document.getElementById('resConfirmBtn').addEventListener('click', async function(){
+    var apptId=rescheduleModal.dataset.apptId;
+    var newDate=document.getElementById('newDateInput').value;
+    var newTime=document.getElementById('newTimeInput').value;
+    if(!newDate || !newTime){
+      document.getElementById('rescheduleMsg').textContent='Please select both date and time.';
+      return;
+    }
+    try{
+      await window.GCECCApi.request('/appointments/'+apptId+'/reschedule',{method:'PATCH',body:JSON.stringify({date:newDate,timeRange:newTime})});
+      closeRescheduleModal();
+      showRescheduleSuccessModal();
+    }catch(err){
+      document.getElementById('rescheduleMsg').textContent=err.message||'Failed to reschedule';
+    }
+  });
+    window.openRescheduleModal = openRescheduleModal;
+
+    load();
+    console.log("Render Complete");
+})();
+</script>
+</body></html>

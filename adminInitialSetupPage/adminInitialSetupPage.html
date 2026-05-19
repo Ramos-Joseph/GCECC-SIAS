@@ -1,0 +1,11 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Admin Initial Setup</title><link rel="stylesheet" href="../shared/global_style.css"></head>
+<body data-setup-page="true">
+<header class="header-solid-green"></header>
+<main class="page-content"><h1 class="page-title">Initial System Configuration</h1>
+<form id="admin-setup-form" class="config-grid">
+<section class="config-card"><h3 style="margin-top:0;">Set Working Hours</h3><div class="config-grid two"><label>From<input id="setup-start" type="time" step="60" class="select-input"></label><label>To<input id="setup-end" type="time" step="60" class="select-input"></label></div></section>
+<section class="config-card"><h3 style="margin-top:0;">Set Time Slots</h3><label>Interval (minutes)<input id="setup-slot" type="number" min="1" step="1" class="select-input" value="30"></label></section>
+<section class="config-card"><h3 style="margin-top:0;">Set Break Time</h3><div class="config-grid two"><label>Break From<input id="setup-break-start" type="time" step="60" class="select-input"></label><label>Break To<input id="setup-break-end" type="time" step="60" class="select-input"></label></div></section>
+<button class="action-btn green" type="submit">Save</button></form></main>
+<p class="version">GCECC-IAS v1.0.0</p>
+<script src="../shared/store.js"></script><script src="../shared/api.js"></script><script src="../shared/global_logic.js"></script></body></html>

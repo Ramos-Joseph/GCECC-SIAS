@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GCECC-IAS | Add New Item</title>
+  <link rel="stylesheet" href="../shared/gccasClone.css">
+  <link rel="stylesheet" href="addItem.css">
+  <link rel="stylesheet" href="manageItem.css">
+</head>
+<body data-admin-page="true">
+  <header class="dashboard-header">
+    <nav class="top-nav">
+      <button type="button" class="nav-logo-button"><img class="nav-logo" src="../loadingPage/gc_Logo.png" alt="Gordon College logo"></button>
+      <ul class="nav-menu">
+        <li><a class="nav-item" href="dashboard.html"><svg viewBox="0 0 24 24" class="nav-icon" aria-hidden="true"><path d="M3 10.4L12 3l9 7.4V21a1 1 0 0 1-1 1h-5v-7h-6v7H4a1 1 0 0 1-1-1V10.4z" fill="currentColor"></path></svg><span class="nav-label">Dashboard</span></a></li>
+        <li><a class="nav-item is-active" href="inventory.html"><svg viewBox="0 0 24 24" class="nav-icon" aria-hidden="true"><path d="M4 5h16v4H4zM4 11h16v8H4z" fill="currentColor"></path></svg><span class="nav-label">Inventory</span></a></li>
+        <li><a class="nav-item" href="timeConfig.html"><svg viewBox="0 0 24 24" class="nav-icon" aria-hidden="true"><path d="M12 1a11 11 0 1 1 0 22 11 11 0 0 1 0-22zm1 6h-2v6l5 3 .9-1.6-3.9-2.3V7z" fill="currentColor"></path></svg><span class="nav-label">Time Slot</span></a></li>
+        <li><a class="nav-item" href="appointments.html"><svg viewBox="0 0 24 24" class="nav-icon" aria-hidden="true"><path d="M7 2h2v2h6V2h2v2h2a2 2 0 0 1 2 2v13a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3V6a2 2 0 0 1 2-2h2V2zm11 8H6v9h12v-9zm-8 2h4v2h-4v-2zm0 3h6v2h-6v-2z" fill="currentColor"></path></svg><span class="nav-label">Appointments</span></a></li>
+        <li><a class="nav-item" data-logout href="#"><svg viewBox="0 0 24 24" class="nav-icon" aria-hidden="true"><path d="M10 3h8a2 2 0 0 1 2 2v5h-2V5h-8v14h8v-5h2v5a2 2 0 0 1-2 2h-8a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zm-5 8h9.2l-2.6-2.6L13 7l5 5-5 5-1.4-1.4 2.6-2.6H5v-2z" fill="currentColor"></path></svg><span class="nav-label">Logout</span></a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="dashboard-content add-item-page manage-item-page">
+    <header class="gccas-page-header">
+      <h1 class="gccas-page-header__title">ADD NEW ITEM</h1>
+      <p class="gccas-page-header__subtitle">Fill in the details below to add a new item.</p>
+    </header>
+
+    <section class="add-item-card">
+      <form id="addForm" class="add-item-form">
+        <label class="add-item-label">Name<input id="nameInput" class="add-item-input" type="text" placeholder="Text Input" required></label>
+        <label class="add-item-label">Description<input id="descInput" class="add-item-input" type="text" placeholder="Text Input"></label>
+
+        <label class="add-item-label">Category
+          <div class="category-inline-group">
+            <select id="catInput" class="add-item-input" required>
+              <option value="">Select a category</option>
+            </select>
+            <button id="quickAddCategoryBtn" class="category-quick-add-btn" type="button" aria-label="Add category">+</button>
+          </div>
+        </label>
+          <label class="add-item-label">Total Stock<input id="totalStock" class="add-item-input manage-total-stock-input" type="number" readonly></label>
+        <section class="add-item-attributes">
+          <div class="add-item-attributes__head">
+            <h2 class="add-item-attributes__title">Item Specifications</h2>
+            <button id="add-spec-btn" class="add-attribute-btn" type="button">+ Add Specification</button>
+          </div>
+          <p class="attribute-help">Manage stock levels below. Add choices first, then enter stock only on leaf rows. Totals will be calculated automatically.</p>
+          <div id="spec-list" class="attribute-list"></div>
+        </section>
+        <div class="add-item-submit-wrap">
+          <button class="add-item-submit" type="submit" disabled>Add Item</button>
+        </div>
+        <p class="add-item-message" id="addMsg"></p>
+      </form>
+    </section>
+  </main>
+
+  <p class="version">GCECC-IAS v1.0.0</p>
+  <div id="quickAddCategoryModal" class="quick-add-modal is-hidden" aria-hidden="true">
+    <div class="quick-add-modal__overlay" data-quick-add-close></div>
+    <div class="quick-add-modal__dialog" role="dialog" aria-modal="true" aria-labelledby="quickAddCategoryTitle">
+      <h2 id="quickAddCategoryTitle" class="quick-add-modal__title">Add Category</h2>
+      <p class="attribute-help">Create a category name to organize and filter items in inventory.</p>
+      <label class="add-item-label quick-add-modal__field">Category Name
+        <input id="quickAddCategoryInput" class="add-item-input" type="text" placeholder="Enter category name">
+      </label>
+      <label class="add-item-label quick-add-modal__field">Description
+        <textarea id="quickAddCategoryDescInput" class="add-item-input quick-add-modal__textarea" placeholder="Optional category description"></textarea>
+      </label>
+      <div class="quick-add-modal__actions">
+        <button id="quickAddCategoryCancelBtn" class="quick-add-modal__cancel-btn" type="button">Cancel</button>
+        <button id="quickAddCategorySaveBtn" class="add-item-submit quick-add-modal__save-btn" type="button">Save</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="../shared/api.js"></script>
+  <script src="../shared/global_logic.js"></script>
+  <script src="addItem.js"></script>
+</body>
+</html>

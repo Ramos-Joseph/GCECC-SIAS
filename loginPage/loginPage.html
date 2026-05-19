@@ -1,61 +1,148 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-	<meta charset="UTF-8">
-	<meta name="viewport" content="width=device-width, initial-scale=1.0">
-	<title>GCECC-IAS | Login</title>
-	<link rel="stylesheet" href="loginPage.css">
-	<link rel="preconnect" href="https://fonts.googleapis.com">
-	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-	<link href="https://fonts.googleapis.com/css2?family=Poppins&display=swap" rel="stylesheet">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>GCECC-IAS | Login</title>
+  <link rel="manifest" href="/manifest.json">
+  <meta name="theme-color" content="#0d6efd">
+  <link rel="stylesheet" href="loginPage.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
 </head>
 <body>
-	<main class="page">
-		<section class="login-shell" aria-label="Login page">
-			<p class="page-label">LOGIN</p>
+  <main class="page">
+    <section class="auth-shell" aria-label="Login page">
+      <section class="auth-card" aria-labelledby="login-title">
+        <div class="brand-lockup">
+          <img src="../loadingPage/gc_Logo.png" alt="Gordon College logo" class="brand-logo">
+          <h1 id="login-title" class="greenTitle">GORDON COLLEGE</h1>
+          <p class="auth-system-line"><b>Employees Consumer Cooperative Inventory and Appointment System</b></p>
+          <p class="auth-role-line" id="auth-role-line">STUDENT LOGIN</p>
+        </div>
 
-			<div class="hero-bg" aria-hidden="true">
-				<div class="hero-overlay"></div>
-				<div class="hero-glow hero-glow-top"></div>
-				<div class="hero-glow hero-glow-bottom"></div>
-			</div>
+        <div class="auth-segmented" id="login-portal-toggle" role="tablist" data-active="student">
+          <span class="auth-segmented__thumb" aria-hidden="true"></span>
+          <button type="button" class="auth-segmented__btn is-active" id="tab-student" aria-selected="true">Student</button>
+          <button type="button" class="auth-segmented__btn" id="tab-staff" aria-selected="false">Staff</button>
+        </div>
 
-			<section class="login-card" aria-labelledby="login-title">
-				<div class="brand-lockup">
-					<img src="../loadingPage/gc_Logo.png" alt="Gordon College logo" class="brand-logo">
-					<h1 id="login-title">GORDON COLLEGE</h1>
-					<p class="subtitle"><b>Employees Consumer Cooperative<br>Inventory and Appointment System</b></p>
-				</div>
+        <form class="auth-form" id="login-form">
+          <label class="field--solid">
+            <span class="field-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor">
+                <path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"></path>
+              </svg>
+            </span>
+            <input id="studentNumber" type="text" placeholder="Student Number" autocomplete="username" required>
+          </label>
+          <label class="field--solid password-field">
+            <span class="field-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor">
+                <path d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zm-6 9c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm3.1-9H8.9V6c0-1.71 1.39-3.1 3.1-3.1 1.71 0 3.1 1.39 3.1 3.1v2z"></path>
+              </svg>
+            </span>
+            <input id="password" type="password" placeholder="Password" autocomplete="current-password" required>
+            <button type="button" class="eye-toggle" id="toggle-password" aria-label="Show password" title="Show password">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true">
+                <path d="M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5zM12 17c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5zm0-8c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3z"></path>
+              </svg>
+            </button>
+          </label>
+          <button type="submit" class="primary-btn">Login</button>
+        </form>
 
-				<form class="login-form">
-					<label class="field">
-						<span class="field-icon" aria-hidden="true">👤</span>
-						<input type="text" name="studentNumber" placeholder="Student Number" autocomplete="username">
-					</label>
+        <p id="message" class="inline-message" role="status" aria-live="polite"></p>
+        <div class="auth-links">
+          <button type="button" class="text-link" id="change-password-link">Change password</button>
+          <a class="signup-link" href="../signupPage/signupPage.html">Sign up</a>
+        </div>
+  </main>
 
-					<label class="field password-field">
-						<span class="field-icon" aria-hidden="true">🔒</span>
-						<input type="password" name="password" placeholder="Password" autocomplete="current-password">
-						<button type="button" class="icon-button" aria-label="Show password" title="Show password">👁</button>
-					</label>
+  <!-- GCCAS-style change password modal (GCECC-IAS: 4 stacked fields) -->
+  <div class="auth-modal" id="change-password-modal" hidden aria-hidden="true">
+    <div class="auth-modal__panel" role="dialog" aria-modal="true" aria-labelledby="change-password-title">
+      <h2 class="auth-modal__title" id="change-password-title">Change password</h2>
+      <form id="change-password-form" class="auth-modal__form">
+        <div class="auth-modal__field-block">
+          <span class="auth-modal__label" id="cp-identifier-label">Student ID</span>
+          <label class="field--solid">
+            <span class="field-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor">
+                <path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"></path>
+              </svg>
+            </span>
+            <input id="cp-identifier" type="text" autocomplete="username" required>
+          </label>
+        </div>
+        <div class="auth-modal__field-block">
+          <span class="auth-modal__label">Current password</span>
+          <label class="field--solid password-field">
+            <span class="field-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor">
+                <path d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zm-6 9c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm3.1-9H8.9V6c0-1.71 1.39-3.1 3.1-3.1 1.71 0 3.1 1.39 3.1 3.1v2z"></path>
+              </svg>
+            </span>
+            <input id="cp-current-password" type="password" autocomplete="current-password" required>
+            <button type="button" class="eye-toggle" id="cp-toggle-current" aria-label="Show password" title="Show password">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true">
+                <path d="M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5zM12 17c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5zm0-8c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3z"></path>
+              </svg>
+            </button>
+          </label>
+        </div>
+        <div class="auth-modal__field-block">
+          <span class="auth-modal__label">New password</span>
+          <label class="field--solid password-field">
+            <span class="field-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor">
+                <path d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zm-6 9c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm3.1-9H8.9V6c0-1.71 1.39-3.1 3.1-3.1 1.71 0 3.1 1.39 3.1 3.1v2z"></path>
+              </svg>
+            </span>
+            <input id="cp-new-password" type="password" autocomplete="new-password" minlength="8" required>
+            <button type="button" class="eye-toggle" id="cp-toggle-new" aria-label="Show password" title="Show password">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true">
+                <path d="M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5zM12 17c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5zm0-8c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3z"></path>
+              </svg>
+            </button>
+          </label>
+        </div>
+        <div class="auth-modal__field-block">
+          <span class="auth-modal__label">Confirm new password</span>
+          <label class="field--solid password-field">
+            <span class="field-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor">
+                <path d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zm-6 9c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm3.1-9H8.9V6c0-1.71 1.39-3.1 3.1-3.1 1.71 0 3.1 1.39 3.1 3.1v2z"></path>
+              </svg>
+            </span>
+            <input id="cp-confirm-password" type="password" autocomplete="new-password" minlength="8" required>
+            <button type="button" class="eye-toggle" id="cp-toggle-confirm" aria-label="Show password" title="Show password">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true">
+                <path d="M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5zM12 17c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5zm0-8c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3z"></path>
+              </svg>
+            </button>
+          </label>
+        </div>
+        <p id="cp-message" class="inline-message" role="status" aria-live="polite"></p>
+        <div class="auth-modal__actions">
+          <button type="submit" class="login-button">CHANGE PASSWORD</button>
+          <button type="button" class="cancel-button" id="cp-back-btn">BACK</button>
+        </div>
+      </form>
+    </div>
+  </div>
 
-					<button type="submit" class="login-button">Login</button>
-				</form>
-
-				<a class="signup-link" href="../signupPage/signupPage.html">Sign up</a>
-			</section>
-
-			<p class="version">GCECC-IAS v1.0.0</p>
-		</section>
-	</main>
-	<script>
-		const loginForm = document.querySelector('.login-form');
-		if (loginForm) {
-			loginForm.addEventListener('submit', function (event) {
-				event.preventDefault();
-				window.location.href = '../dashboardPage/dashboardPage.html';
-			});
-		}
-	</script>
+  <script src="../shared/api.js"></script>
+  <script src="loginPage.js"></script>
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('/sw.js')
+          .then(reg => console.log('[PWA] Service Worker Registered', reg.scope))
+          .catch(err => console.error('[PWA] Service Worker failed', err));
+      });
+    }
+  </script>
 </body>
 </html>

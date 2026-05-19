@@ -1,0 +1,726 @@
+.appointments-full-page {
+  gap: 16px;
+}
+
+.appointments-version {
+  color: var(--primary-green);
+}
+
+.appointments-controls-card {
+  padding: 12px 16px;
+}
+
+.appointments-controls {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.filter-toggle-container {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px;
+  border-radius: 999px;
+  border: 1px solid #cfe0cf;
+  background: linear-gradient(180deg, #edf4ee 0%, #e5efe7 100%);
+}
+
+.filter-pill {
+  border: 0;
+  border-radius: 999px;
+  padding: 8px 14px;
+  min-height: 36px;
+  background: transparent;
+  color: #2f4f32;
+  font: inherit;
+  font-size: 0.86rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.filter-pill:hover {
+  color: #1f3b21;
+}
+
+.filter-pill.is-active {
+  background: #ffffff;
+  color: #1f3b21;
+  box-shadow: 0 2px 8px rgba(31, 59, 33, 0.16);
+}
+
+.appointments-segmented {
+  display: inline-flex;
+  gap: 6px;
+  border-radius: 999px;
+  background: #e8ece8;
+  border: 1px solid #d2d9d2;
+  padding: 4px;
+}
+
+.appointments-segmented__btn {
+  border: 0;
+  border-radius: 999px;
+  padding: 8px 14px;
+  font: inherit;
+  font-weight: 700;
+  font-size: 0.86rem;
+  color: #1f1f1f;
+  background: transparent;
+  cursor: pointer;
+  transition: background-color 0.18s ease, color 0.18s ease;
+}
+
+.appointments-segmented__btn.is-active {
+  background: var(--primary-green);
+  color: #fff;
+}
+
+.month-filter {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  border: 1px solid #c9d1c9;
+  border-radius: 999px;
+  background: #ecefee;
+  color: var(--primary-green);
+  padding: 6px 12px;
+}
+
+.month-filter.is-disabled {
+  opacity: 0.55;
+}
+
+.month-filter__icon {
+  width: 20px;
+  height: 20px;
+  flex: 0 0 20px;
+}
+
+.month-filter__select {
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: #16202b;
+  font: inherit;
+  font-weight: 700;
+  font-size: 1.03rem;
+  cursor: pointer;
+}
+
+.month-filter__select:disabled {
+  cursor: not-allowed;
+}
+
+/* ===== UNIFIED LIGHT APPOINTMENT CARD STYLES ===== */
+/* These styles apply to both .appt-card (student) and .appointment-card (admin) */
+
+.appointments-list {
+  display: grid;
+  gap: 16px;
+}
+
+/* Base card styling for both student and admin portals */
+.appt-card,
+.appointment-card {
+  background: #ffffff;
+  border: 1px solid #e0e6e0;
+  border-radius: 16px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  width: 100%;
+  max-width: 600px;
+  margin: 0 auto;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Card header and title */
+.appt-card__header,
+.appointment-card__header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.appt-card__title,
+.appointment-card__title {
+  margin: 0;
+  font-size: 1.08rem;
+  font-weight: 700;
+  color: #1f3b21;
+}
+
+.appt-card__subline,
+.appointment-card__subline {
+  margin: 4px 0 0;
+  color: #666666;
+  font-size: 0.92rem;
+}
+
+/* Status badges with tone system */
+.appt-card__status,
+.appointment-card__status {
+  flex: 0 0 auto;
+  align-self: flex-start;
+  padding: 6px 12px;
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+  white-space: nowrap;
+}
+
+/* Tone-success: Complete status (green) */
+.appt-card__status.tone-success,
+.appointment-card__status.tone-success {
+  background: #e8f5e9;
+  color: #2e7d32;
+}
+
+/* Tone-warning: Pending status (orange/yellow) */
+.appt-card__status.tone-warning,
+.appointment-card__status.tone-warning {
+  background: #fff3e0;
+  color: #e65100;
+}
+
+/* Tone-danger: Not Complete/Cancelled status (red) */
+.appt-card__status.tone-danger,
+.appointment-card__status.tone-danger {
+  background: #ffebee;
+  color: #c62828;
+}
+
+/* Card body and field layout */
+.appt-card__body,
+.appointment-card__body {
+  display: grid;
+  gap: 10px;
+  background: #f8f9fa;
+  border: 1px solid #e9f0ea;
+  border-radius: 12px;
+  padding: 12px;
+}
+
+.appt-field,
+.appointment-card__field {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  align-items: flex-start;
+}
+
+.appt-field__label,
+.appointment-card__label {
+  color: #666666;
+  font-weight: 600;
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+  min-width: 100px;
+  flex: 0 0 auto;
+}
+
+.appt-field__value,
+.appointment-card__value {
+  color: #1f3b21;
+  font-weight: 700;
+  text-align: right;
+  flex: 1;
+  word-break: break-word;
+}
+
+.appt-card__specs,
+.appointment-card__specs {
+  display: grid;
+  gap: 6px;
+  color: #1f3b21;
+  font-weight: 700;
+  text-align: right;
+}
+
+.appt-card__spec-item,
+.appointment-card__spec-item {
+  line-height: 1.35;
+}
+
+/* Card actions */
+.appt-card__actions,
+.appointment-card__actions {
+  display: flex;
+  gap: 8px;
+  width: 100%;
+  margin-top: 12px;
+  flex-wrap: nowrap;
+}
+
+.appt-card__actions .btn,
+.appointment-card__actions .btn {
+  flex: 1;
+  box-sizing: border-box;
+  white-space: nowrap;
+  border: 0;
+  border-radius: 8px;
+  padding: 10px 16px;
+  min-height: 44px;
+  font: inherit;
+  font-size: 0.92rem;
+  font-weight: 700;
+  cursor: pointer;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 150ms ease, box-shadow 150ms ease, background-color 150ms ease, opacity 150ms ease;
+}
+
+.appt-card__actions .btn:active,
+.appointment-card__actions .btn:active {
+  transform: translateY(1px);
+}
+
+/* Action button colors */
+.btn-danger {
+  background: #dc3545;
+  color: #fff;
+}
+
+.btn-danger:hover {
+  filter: brightness(0.95);
+}
+
+.btn-primary {
+  background: var(--btn-fill);
+  color: #fff;
+  box-shadow: var(--btn-shadow);
+}
+
+.btn-primary:hover {
+  filter: brightness(0.98);
+}
+
+.btn-secondary {
+  background: #f0f3f0;
+  color: #274728;
+  border: 1px solid #dfe8df;
+}
+
+.btn-secondary:hover {
+  background: #e6ebe6;
+}
+
+/* Admin Control Buttons - Icon-based */
+.admin-controls {
+  display: flex;
+  gap: 8px;
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid #e9f0ea;
+}
+
+.admin-action-btn {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  padding: 10px 12px;
+  min-height: 42px;
+  font: inherit;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 150ms ease;
+  white-space: nowrap;
+}
+
+.admin-action-btn:active {
+  transform: translateY(1px);
+}
+
+/* Complete button - Green */
+.admin-action-btn.btn-complete {
+  background: #e8f5e9;
+  color: #2e7d32;
+  border-color: #c8e6c9;
+}
+
+.admin-action-btn.btn-complete:hover {
+  background: #c8e6c9;
+  color: #1b5e20;
+}
+
+/* Pending button - Yellow/Grey */
+.admin-action-btn.btn-pending {
+  background: #f2eee0;
+  color: #6a5b12;
+  border-color: #dfd3a8;
+}
+
+.admin-action-btn.btn-pending:hover {
+  background: #e4d9b0;
+  color: #4d420d;
+}
+
+/* Appointment card action buttons container */
+.appt-card-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 15px;
+  width: 100%;
+}
+
+.appt-card-actions .admin-action-btn {
+  flex: 1;
+  padding: 10px 12px;
+  font-weight: 600;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+/* Complete/Set to Pending button - Green */
+.admin-action-btn.btn-complete {
+  background: #23b34a;
+  color: #ffffff;
+}
+
+.admin-action-btn.btn-complete:hover {
+  background: #1a9038;
+  color: #ffffff;
+}
+
+/* Set to Pending button - Grey */
+.admin-action-btn.btn-pending {
+  background: #bdbdbd;
+  color: #424242;
+}
+
+.admin-action-btn.btn-pending:hover {
+  background: #9e9e9e;
+  color: #212121;
+}
+
+/* Cancel button - Destructive action */
+.admin-action-btn.btn-cancel {
+  background-color: #ff4d4d;
+  color: #ffffff;
+  border: none;
+}
+
+.admin-action-btn.btn-cancel:hover {
+  background-color: #e63939;
+  color: #ffffff;
+}
+
+/* Reschedule button - Gray/Neutral */
+.admin-action-btn.btn-reschedule {
+  background: #f5f5f5;
+  color: #616161;
+  border-color: #e0e0e0;
+}
+
+.admin-action-btn.btn-reschedule:hover {
+  background: #e0e0e0;
+  color: #424242;
+}
+
+.admin-action-btn svg {
+  width: 16px;
+  height: 16px;
+  flex: 0 0 16px;
+}
+
+.btn-secondary:hover {
+  background: #e6ebe6;
+}
+
+/* Status classes from old styling - maintained for compatibility */
+.appointment-card__status.is-pending {
+  background: #fff3e0;
+  color: #e65100;
+}
+
+.appointment-card__status.is-complete {
+  background: #e8f5e9;
+  color: #2e7d32;
+}
+
+.appointment-card__status.is-cancelled {
+  background: #ffebee;
+  color: #c62828;
+}
+
+/* Responsive design */
+@media (max-width: 600px) {
+  .appt-card,
+  .appointment-card {
+    padding: 16px;
+  }
+
+  .appt-card__title,
+  .appointment-card__title {
+    font-size: 1rem;
+  }
+
+  .appt-field,
+  .appointment-card__field {
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .appt-field__label,
+  .appointment-card__label {
+    text-align: left;
+  }
+
+  .appt-field__value,
+  .appointment-card__value {
+    text-align: left;
+  }
+
+  .appt-card__actions,
+  .appointment-card__actions {
+    flex-direction: column;
+  }
+
+  .appt-card__actions .btn,
+  .appointment-card__actions .btn {
+    width: 100%;
+  }
+}
+
+.appt-detail-card {
+  background: var(--surface-white);
+  border: 1px solid var(--card-border);
+  border-radius: 20px;
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.12);
+  position: relative;
+  overflow: visible !important;
+}
+
+.appt-detail-card__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 18px;
+  border-bottom: 1px solid #d8d8d8;
+  position: relative;
+  z-index: 3;
+  pointer-events: auto;
+  overflow: visible;
+}
+
+.appt-order-id {
+  margin: 0;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--text-dark);
+}
+
+.appt-status-wrap {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  z-index: 20;
+  pointer-events: auto;
+}
+
+.appt-status-btn {
+  border: 0;
+  background: transparent;
+  border-radius: 0;
+  padding: 0;
+  cursor: pointer;
+  position: relative;
+  z-index: 10;
+}
+
+.appt-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  color: #fff;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.18);
+}
+
+.appt-icon svg {
+  width: 24px;
+  height: 24px;
+}
+
+.appt-icon.completed {
+  background: #23b34a;
+}
+
+.appt-icon.cancelled {
+  background: #e45353;
+}
+
+.appt-icon.pending {
+  background: #f3c735;
+  color: #4a3a00;
+}
+
+.appt-icon.appt-icon--confirmed {
+  background: #0f7a4d;
+}
+
+.appt-status-menu {
+  position: absolute;
+  top: 50%;
+  right: -10px;
+  transform: translateY(-50%);
+  transform-origin: right center;
+  min-width: 0;
+  display: inline-flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 8px;
+  border-radius: 999px;
+  background: #fff;
+  border: 1px solid #d8e0da;
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.18);
+  z-index: 9999;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-50%) scale(0.96);
+  pointer-events: none;
+  transition: opacity 0.16s ease, transform 0.2s ease, visibility 0.16s ease;
+}
+
+.appt-status-menu.is-open {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(-50%) scale(1);
+  pointer-events: auto;
+}
+
+.appt-status-option {
+  width: auto;
+  border: 0;
+  background: transparent;
+  border-radius: 999px;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  gap: 0;
+  text-align: left;
+  color: #1f1f1f;
+  font: inherit;
+  opacity: 0.3;
+  transition: transform 140ms ease, filter 140ms ease, opacity 140ms ease;
+  pointer-events: auto;
+  cursor: pointer;
+}
+
+.appt-status-option:hover {
+  transform: scale(1.05);
+  filter: brightness(1.03);
+  opacity: 1;
+}
+
+.appt-status-option.is-active {
+  opacity: 1;
+}
+
+.appt-status-option.icon-only .appt-icon {
+  width: 44px;
+  height: 44px;
+}
+
+.appt-status-option.icon-only .appt-icon svg {
+  width: 24px;
+  height: 24px;
+}
+
+.appt-detail-card__inner {
+  margin: 14px 16px 16px;
+  border-radius: 34px;
+  background: #d7d7d7;
+  padding: 18px 22px;
+  display: grid;
+  gap: 14px;
+  position: relative;
+  z-index: 1;
+}
+
+.appt-detail-card__inner p {
+  margin: 0;
+  display: grid;
+  grid-template-columns: 140px 1fr;
+  gap: 16px;
+  align-items: baseline;
+  font-size: 1.08rem;
+}
+
+.appt-detail-card__inner span {
+  color: #7f7f7f;
+}
+
+.appt-detail-card__inner strong {
+  color: #141414;
+  font-weight: 700;
+}
+
+.schedule-empty {
+  margin: 0;
+  text-align: center;
+  font-style: italic;
+  color: var(--text-muted);
+  padding: 20px 0;
+}
+
+@media (max-width: 480px) {
+  .appointments-controls {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .filter-toggle-container {
+    width: 100%;
+    overflow-x: auto;
+    flex-wrap: nowrap;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .filter-pill {
+    min-height: 44px;
+    padding: 10px 14px;
+    white-space: nowrap;
+  }
+
+  .appt-status-option,
+  .appt-status-option.icon-only .appt-icon,
+  .appt-icon {
+    width: 48px;
+    height: 48px;
+  }
+
+  .appt-status-option {
+    min-width: 48px;
+    min-height: 48px;
+    justify-content: center;
+    align-items: center;
+  }
+
+  .appt-icon svg,
+  .appt-status-option.icon-only .appt-icon svg {
+    width: 24px;
+    height: 24px;
+  }
+}

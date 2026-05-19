@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GCECC-IAS | Rescheduled</title>
+  <link rel="stylesheet" href="../shared/gccasClone.css">
+  <link rel="stylesheet" href="../dashboardPage/dashboardPage.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    .nav-icon {
+      width: 24px;
+      height: 24px;
+      padding: 0;
+    }
+
+    .nav-item.is-active .nav-icon {
+      width: 24px;
+      height: 24px;
+      padding: 0;
+      background: transparent;
+      box-shadow: none;
+    }
+
+    .done-shell {
+      display: grid;
+      gap: 18px;
+    }
+
+    .done-card {
+      padding: 24px;
+      display: grid;
+      gap: 16px;
+    }
+
+    .done-title {
+      margin: 0;
+      font-size: 1.2rem;
+      color: var(--brand-green);
+      font-weight: 700;
+    }
+
+    .done-details {
+      display: grid;
+      gap: 12px;
+    }
+
+    .done-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 10px 12px;
+      border-radius: 14px;
+      background: #f7fbf7;
+      border: 1px solid #e1e9e1;
+    }
+
+    .done-label {
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .done-value {
+      text-align: right;
+      font-weight: 700;
+      color: var(--text-dark);
+    }
+
+    .btn {
+      border: 0;
+      border-radius: 6px;
+      padding: 10px 24px;
+      font: inherit;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 150ms ease, box-shadow 150ms ease, background-color 150ms ease;
+      text-decoration: none;
+    }
+
+    .btn:active {
+      transform: translateY(1px);
+    }
+
+    .btn-primary {
+      background: var(--btn-fill);
+      color: #fff;
+      box-shadow: var(--btn-shadow);
+    }
+
+    .btn-secondary {
+      background: #f0f3f0;
+      color: #274728;
+      border: 1px solid #dfe8df;
+    }
+
+    .btn-secondary:hover {
+      background: #e6ebe6;
+    }
+
+    .btn-primary:hover {
+      filter: brightness(0.98);
+    }
+
+    .done-actions {
+      display: flex;
+      gap: 12px;
+      width: 100%;
+    }
+
+    @media (max-width: 720px) {
+      .done-actions {
+        flex-direction: column;
+      }
+
+      .done-row {
+        flex-direction: column;
+      }
+
+      .done-value {
+        text-align: left;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="dashboard-page" aria-label="Reschedule confirmation page">
+    <header class="dashboard-header">
+      <nav class="top-nav" aria-label="Main navigation">
+        <button type="button" class="nav-logo-button" aria-label="Toggle navigation" aria-expanded="true">
+          <img class="nav-logo" src="../loadingPage/gc_Logo.png" alt="Gordon College logo">
+        </button>
+        <ul class="nav-menu" role="list">
+          <li><a class="nav-item" href="../dashboardPage/dashboardPage.html"><svg viewBox="0 0 24 24" aria-hidden="true" class="nav-icon" focusable="false"><path d="M3 10.4L12 3l9 7.4V21a1 1 0 0 1-1 1h-5v-7h-6v7H4a1 1 0 0 1-1-1V10.4z" fill="currentColor"></path></svg><span class="nav-label">Dashboard</span></a></li>
+          <li><a class="nav-item" href="placeOrder.html"><svg viewBox="0 0 24 24" aria-hidden="true" class="nav-icon" focusable="false"><path d="M7 4V3a1 1 0 0 1 2 0v1h6V3a1 1 0 0 1 2 0v1h4a1 1 0 0 1 1 1v2H2V5a1 1 0 0 1 1-1h4zm-1 4h14l-1 10a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2l-1-10zm6 3a1 1 0 1 0-2 0v4a1 1 0 1 0 2 0V9zm4 0a1 1 0 1 0-2 0v4a1 1 0 1 0 2 0V9z" fill="currentColor"></path></svg><span class="nav-label">Order</span></a></li>
+          <li><a class="nav-item is-active" href="myAppointments.html" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true" class="nav-icon" focusable="false"><path d="M7 2h2v2h6V2h2v2h2a2 2 0 0 1 2 2v13a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3V6a2 2 0 0 1 2-2h2V2zm11 8H6v9h12v-9zm-8 2h4v2h-4v-2zm0 3h6v2h-6v-2z" fill="currentColor"></path></svg><span class="nav-label">Appointments</span></a></li>
+          <li><a class="nav-item" data-logout href="#"><svg viewBox="0 0 24 24" aria-hidden="true" class="nav-icon" focusable="false"><path d="M10 3h8a2 2 0 0 1 2 2v5h-2V5h-8v14h8v-5h2v5a2 2 0 0 1-2 2h-8a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zm-5 8h9.2l-2.6-2.6L13 7l5 5-5 5-1.4-1.4 2.6-2.6H5v-2z" fill="currentColor"></path></svg><span class="nav-label">Logout</span></a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <section class="dashboard-content dash-shell done-shell" aria-labelledby="done-title">
+      <header class="gccas-page-header dash-shell-header">
+        <h1 id="done-title" class="gccas-page-header__title">Rescheduling Confirmed</h1>
+        <p class="gccas-page-header__subtitle">Your appointment has been updated successfully.</p>
+      </header>
+
+      <article class="appointment-card done-card" id="done-card">
+        <p>Loading updated appointment...</p>
+      </article>
+    </section>
+  </main>
+
+  <script src="../shared/store.js"></script>
+  <script src="../shared/api.js"></script>
+  <script src="../shared/global_logic.js"></script>
+  <script>
+    (function () {
+      'use strict';
+
+      function escapeHtml(text) {
+        return String(text || '').replace(/[&<>"]/g, function (m) {
+          return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[m];
+        });
+      }
+
+      (async function () {
+        if (!window.GCECCApi.getToken()) {
+          window.location.replace('../loginPage/loginPage.html');
+          return;
+        }
+
+        var id = new URLSearchParams(window.location.search).get('id') || sessionStorage.getItem('gcecc_last_appt_id');
+        var card = document.getElementById('done-card');
+
+        function renderFallback() {
+          card.innerHTML = ''
+            + '<div class="done-row"><span class="done-label">Status</span><span class="done-value">Rescheduled successfully</span></div>'
+            + '<div class="done-actions">'
+            + '<a class="btn btn-primary" href="myAppointments.html">Done</a>'
+            + '<a class="btn btn-secondary" href="../dashboardPage/dashboardPage.html">Dashboard</a>'
+            + '</div>';
+        }
+
+        if (!id) {
+          renderFallback();
+          return;
+        }
+
+        try {
+          var appts = await window.GCECCApi.request('/appointments');
+          var a = appts.find(function (x) { return x._id === id; });
+          if (!a) {
+            renderFallback();
+            return;
+          }
+          card.innerHTML = ''
+            + '<div class="done-row"><span class="done-label">Order ID</span><span class="done-value">' + escapeHtml(a.orderId) + '</span></div>'
+            + '<div class="done-row"><span class="done-label">New Date</span><span class="done-value">' + escapeHtml(a.date) + '</span></div>'
+            + '<div class="done-row"><span class="done-label">New Time</span><span class="done-value">' + escapeHtml(a.timeRange) + '</span></div>'
+            + '<div class="done-actions">'
+            + '<a class="btn btn-primary" href="myAppointments.html">Done</a>'
+            + '<a class="btn btn-secondary" href="../dashboardPage/dashboardPage.html">Dashboard</a>'
+            + '</div>';
+        } catch (err) {
+          card.innerHTML = '<p>' + escapeHtml(err.message || 'Rescheduled successfully') + '</p>'
+            + '<div class="done-actions">'
+            + '<a class="btn btn-primary" href="myAppointments.html">Done</a>'
+            + '<a class="btn btn-secondary" href="../dashboardPage/dashboardPage.html">Dashboard</a>'
+            + '</div>';
+        }
+      })();
+    })();
+  </script>
+</body>
+</html>

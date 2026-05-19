@@ -1,0 +1,555 @@
+@import url("./gccasClone.css");
+
+:root {
+  --page-width: 1200px;
+}
+
+.page-content,
+.main-content {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 24px 16px 40px;
+  display: grid;
+  gap: 14px;
+  box-sizing: border-box;
+}
+
+.page-title {
+  margin: 0;
+  color: var(--brand-green);
+  letter-spacing: 0.03em;
+}
+
+.config-card,
+.table-wrap,
+.gccas-table-wrap {
+  background: var(--card-bg);
+  border-radius: 16px;
+  border: 1px solid #dbe6dc;
+  box-shadow: var(--shadow-soft);
+  box-sizing: border-box;
+}
+
+.config-card {
+  padding: 16px;
+}
+
+.config-grid {
+  display: grid;
+  gap: 12px;
+}
+
+.config-grid.two {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.config-grid.three {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.config-grid.two .text-input,
+.config-grid.two .select-input,
+.config-grid.two .text-area,
+.config-grid.three .text-input,
+.config-grid.three .select-input,
+.config-grid.three .text-area {
+  width: 100%;
+}
+
+input,
+select,
+button,
+textarea {
+  font: inherit;
+}
+
+.text-input,
+.select-input,
+.text-area {
+  width: 100%;
+  min-height: 40px;
+  border-radius: 12px;
+  border: 1px solid #c8d6c9;
+  padding: 8px 10px;
+  background: #f8fcf8;
+  box-sizing: border-box;
+}
+
+.text-area {
+  min-height: 90px;
+  resize: vertical;
+}
+
+.action-row {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.action-btn {
+  border: 0;
+  border-radius: 10px;
+  padding: 9px 12px;
+  color: #fff;
+  cursor: pointer;
+  box-shadow: var(--shadow-soft);
+  text-decoration: none;
+  display: inline-block;
+}
+
+.action-btn.green {
+  background: #58b968;
+}
+
+.action-btn.red {
+  background: var(--danger);
+}
+
+.action-btn.gray {
+  background: #7f8e81;
+}
+
+.status-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 92px;
+  border-radius: 999px;
+  padding: 4px 10px;
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+.status-pending {
+  background: var(--pending-yellow);
+  color: #473500;
+}
+
+.status-instock {
+  background: #5abf6b;
+  color: #fff;
+}
+
+.status-lowstock,
+.status-nostock {
+  background: var(--danger);
+  color: #fff;
+}
+
+.table-wrap {
+  overflow-x: auto;
+  position: relative;
+}
+
+.fixed-table {
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: collapse;
+}
+
+.fixed-table th,
+.fixed-table td {
+  padding: 10px;
+  border-bottom: 1px solid #e4ece5;
+  text-align: left;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-size: 0.8rem;
+  vertical-align: middle;
+}
+
+.fixed-table th {
+  background: #edf5ee;
+}
+
+.status-trigger {
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+}
+
+.status-menu {
+  position: absolute;
+  background: #fff;
+  border: 1px solid #d0dfd1;
+  border-radius: 12px;
+  box-shadow: var(--shadow-soft);
+  padding: 6px;
+  display: none;
+  z-index: 10;
+}
+
+.status-menu.is-open {
+  display: grid;
+}
+
+.status-option {
+  border: 0;
+  background: #f3f8f4;
+  border-radius: 8px;
+  padding: 8px;
+  cursor: pointer;
+  text-align: left;
+  margin: 2px 0;
+}
+
+.helper-text {
+  color: var(--muted);
+  font-size: 0.78rem;
+  margin: 0;
+}
+
+.metric-card {
+  background: #eff7f0;
+  border: 1px solid #d4e4d6;
+  border-radius: 12px;
+  padding: 12px;
+}
+
+.metric-value {
+  margin: 0;
+  font-size: 1.2rem;
+  color: var(--brand-green);
+  font-weight: 700;
+}
+
+.metric-label {
+  margin: 0;
+  font-size: 0.78rem;
+  color: #4c5d50;
+}
+
+.tabs {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.tab {
+  border: 1px solid #b8cab9;
+  background: #fff;
+  color: #355a3b;
+  border-radius: 999px;
+  padding: 8px 12px;
+  font-weight: 600;
+}
+
+.tab.active {
+  background: #46b455;
+  color: #fff;
+  border-color: #46b455;
+}
+
+.calendar-grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.calendar-day {
+  border: 1px solid #cfdece;
+  background: #f7fbf7;
+  border-radius: 8px;
+  min-height: 34px;
+  display: grid;
+  place-items: center;
+  font-size: 0.74rem;
+}
+
+.calendar-day.active {
+  background: #58b968;
+  color: #fff;
+}
+
+@media (max-width: 480px) {
+  /* ===== NORMALIZE HEADER CONTAINER ===== */
+  .dashboard-header {
+    position: fixed !important;
+    top: 0 !important;
+    left: 0 !important;
+    width: 100% !important;
+    height: 70px !important;
+    display: flex !important;
+    justify-content: center !important;
+    align-items: center !important;
+    background: transparent !important;
+    z-index: 10000 !important;
+    padding: 0 !important;
+  }
+
+  /* ===== FLOATING PILL NAVBAR ===== */
+  .top-nav {
+    width: 92vw !important;
+    height: 56px !important;
+    margin: 0 auto !important;
+    display: flex !important;
+    justify-content: center !important;
+    padding: 0 10px !important;
+    border-radius: 50px !important;
+    background: #fff !important;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.15) !important;
+    border: 1px solid #eee !important;
+    box-sizing: border-box !important;
+    align-items: center !important;
+  }
+
+  /* Hide branding elements */
+  .nav-logo-button,
+  .nav-logo {
+    display: none !important;
+  }
+
+  .nav-label {
+    display: none !important;
+  }
+
+  /* ===== NAV MENU & ITEMS ===== */
+  .nav-menu {
+    display: flex !important;
+    width: 100% !important;
+    justify-content: space-evenly !important;
+    align-items: center !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    list-style: none !important;
+  }
+
+  .nav-item {
+    flex: 1 !important;
+    display: flex !important;
+    justify-content: center !important;
+    align-items: center !important;
+    height: 100% !important;
+    text-decoration: none !important;
+    color: inherit !important;
+    background: none !important;
+    border: none !important;
+    padding: 0 !important;
+    gap: 0 !important;
+  }
+
+  .nav-icon {
+    width: 24px !important;
+    height: 24px !important;
+  }
+
+  /* ===== DASHBOARD CONTENT ALIGNMENT ===== */
+  .dashboard-page {
+    padding-top: 85px !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+  }
+
+  .dashboard-content {
+    padding-top: 85px !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    margin: 0 auto !important;
+    width: 92vw !important;
+    gap: 12px !important;
+  }
+
+  /* Page header centering */
+  .gccas-page-header {
+    width: 92vw !important;
+    text-align: center !important;
+    margin: 12px auto !important;
+    padding: 12px !important;
+  }
+
+  .gccas-page-header__title,
+  .gccas-page-header__subtitle {
+    width: 100% !important;
+    text-align: center !important;
+  }
+
+  /* Config & page content */
+  .page-content,
+  .main-content {
+    margin: 0 auto !important;
+    padding: 80px 12px 20px !important;
+    width: 100% !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    gap: 12px !important;
+    margin-top: 20px !important;
+  }
+
+  /* Config cards centered */
+  .config-card {
+    width: 92vw !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+  }
+
+  /* Dashboard cards */
+  .dashboard-content > * {
+    width: 92vw !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+  }
+
+  .config-grid.two,
+  .config-grid.three {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 760px) {
+  .page-content,
+  .main-content {
+    width: min(100vw - 24px, var(--page-width));
+    padding: 18px 12px 28px;
+  }
+
+  .config-grid.two,
+  .config-grid.three {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ===== FLOATING PILL SYSTEM-WIDE OVERRIDE (480px and below) ===== */
+/* This block ensures navbar consistency across all roles (admin/student) */
+/* and overrides conflicting styles from gccasClone.css */
+
+@media (max-width: 480px) {
+  /* 1. Reset the main containers across all roles */
+  .dashboard-header,
+  header.dashboard-header {
+    position: fixed !important;
+    top: 0 !important;
+    left: 0 !important;
+    width: 100% !important;
+    height: 70px !important;
+    display: flex !important;
+    justify-content: center !important;
+    background: transparent !important;
+    z-index: 10000 !important;
+    padding: 0 !important;
+  }
+
+  /* 2. Unified Floating Pill Design */
+  .top-nav {
+    width: 92vw !important;
+    height: 54px !important;
+    margin: 8px auto 0 !important;
+    padding: 0 !important; /* Overrides 66px padding-left from gccasClone.css */
+    border-radius: 50px !important;
+    background: #fff !important;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.15) !important;
+    display: flex !important;
+    justify-content: center !important;
+    align-items: center !important;
+    border: 1px solid #eee !important;
+    box-sizing: border-box !important;
+  }
+
+  /* 3. Global Branding Removal (Mobile Only) */
+  .nav-logo-button,
+  .nav-logo,
+  .nav-label {
+    display: none !important;
+  }
+
+  /* 4. Universal Icon Spacing */
+  .nav-menu {
+    display: flex !important;
+    width: 100% !important;
+    justify-content: space-evenly !important; /* Spreads icons perfectly */
+    align-items: center !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    list-style: none !important;
+  }
+
+  /* 5. Fix Admin <a> and Student <button> height */
+  .nav-item {
+    flex: 1 !important;
+    height: 54px !important; /* Matches pill height */
+    min-height: auto !important; /* Overrides 88px min-height from gccasClone.css */
+    display: flex !important;
+    justify-content: center !important;
+    align-items: center !important;
+    padding: 0 !important;
+    text-decoration: none !important;
+    color: inherit !important;
+    background: none !important;
+    border: none !important;
+  }
+
+  .nav-icon {
+    width: 24px !important;
+    height: 24px !important;
+  }
+
+  /* 6. Push all page content down globally */
+  .dashboard-content,
+  .dashboard-page,
+  main {
+    padding-top: 85px !important;
+  }
+}
+
+/* MASTER MOBILE OVERRIDE - System-Wide Floating Pill */
+@media (max-width: 900px) {
+  /* Force reset the pill container and kill the 66px left-gap */
+  body .dashboard-header .top-nav {
+    padding: 0 10px !important;
+    margin: 10px auto !important;
+    width: 92vw !important;
+    left: 0 !important;
+    right: 0 !important;
+    height: 56px !important;
+    border-radius: 50px !important;
+    display: flex !important;
+    justify-content: center !important;
+    background: #fff !important;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.15) !important;
+    position: relative !important;
+  }
+
+  /* Absolute removal of branding for space */
+  body .nav-logo-button,
+  body .nav-logo,
+  body .nav-label {
+    display: none !important;
+    width: 0 !important;
+    margin: 0 !important;
+    visibility: hidden !important;
+  }
+
+  /* Evenly space icons (works for both 4 and 5 icon menus) */
+  body .nav-menu {
+    width: 100% !important;
+    display: flex !important;
+    justify-content: space-around !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    list-style: none !important;
+  }
+
+  /* Normalize Admin <a> and Student <button> items */
+  body .nav-item {
+    flex: 1 !important;
+    height: 56px !important;
+    min-height: auto !important;
+    display: flex !important;
+    justify-content: center !important;
+    align-items: center !important;
+    padding: 0 !important;
+    background: none !important;
+    border: none !important;
+    text-decoration: none !important;
+  }
+
+  body .dashboard-content,
+  body .dashboard-page,
+  body main {
+    padding-top: 85px !important;
+  }
+}
